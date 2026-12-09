@@ -99,6 +99,16 @@ public sealed class BenfordDetectorTests
     private readonly BenfordDetector _detector = new(BenfordOptions.Default);
 
     [Fact]
+    public void A_ledger_without_purchase_invoices_is_reported_as_not_applicable()
+    {
+        var ledger = new List<JournalEntry> { Entry(250.00m, DocumentSeries.PP), Entry(9.99m) };
+
+        var act = () => _detector.Run(ledger);
+
+        act.Should().Throw<DetectorNotApplicableException>().WithMessage("*purchase-invoice*");
+    }
+
+    [Fact]
     public void Population_is_purchase_invoices_of_at_least_ten_and_gives_no_entry_level_findings()
     {
         var ledger = new List<JournalEntry>

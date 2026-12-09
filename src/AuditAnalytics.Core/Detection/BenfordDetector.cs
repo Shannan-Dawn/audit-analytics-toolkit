@@ -56,7 +56,7 @@ public sealed class BenfordDetector(BenfordOptions options) : IDetector
 
         if (population.Count == 0)
         {
-            throw new InvalidOperationException("The Benford test needs at least one purchase-invoice amount of 10.00 or more.");
+            throw new DetectorNotApplicableException("The Benford test needs at least one purchase-invoice amount of 10.00 or more.");
         }
 
         var firstDigit = BenfordStatistics.Analyse(population.Select(e => BenfordStatistics.LeadingDigits(e.Amount, 1)).ToList(), 1);
