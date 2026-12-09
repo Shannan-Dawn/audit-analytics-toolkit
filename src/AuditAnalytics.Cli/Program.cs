@@ -2,6 +2,7 @@ using System.Globalization;
 using AuditAnalytics.Core.Detection;
 using AuditAnalytics.Core.Ledger;
 using AuditAnalytics.Csv;
+using AuditAnalytics.Evaluation;
 using AuditAnalytics.Generator;
 
 const string Usage = """
@@ -9,9 +10,11 @@ const string Usage = """
       audit-analytics generate --seed <n> --out <directory> [--scenario clean|default|hard] [--size full|small] [--fabricated-share <0..1>]
 
       audit-analytics analyze --ledger <ledger.csv>
+      audit-analytics evaluate --out <directory>
 
     generate writes ledger.csv, ground_truth/ground_truth.csv and manifest.json to <directory>.
     analyze runs every detector on a ledger and prints a summary (it never reads ground truth).
+    evaluate runs the frozen evaluation protocol (ADR-0018) and writes evaluation.md, evaluation.json and per_ledger.csv.
     """;
 
 try
@@ -20,6 +23,7 @@ try
     {
         ["generate", .. var rest] => await GenerateAsync(ParseOptions(rest)),
         ["analyze", .. var rest] => await AnalyzeAsync(ParseOptions(rest)),
+        ["evaluate", .. var rest] => await EvaluateAsync(ParseOptions(rest)),
         _ => Fail("Unknown or missing command."),
     };
 }
@@ -93,6 +97,28 @@ static async Task<int> AnalyzeAsync(Dictionary<string, string> options)
         }
     }
 
+    return 0;
+}
+
+static async Task<int> EvaluateAsync(Dictionary<string, string> options)
+{
+    var output = Required(options, "--out");
+    var unknown = options.Keys.Except(["--out"]).ToArray();
+    if (unknown.Length > 0)
+    {
+        throw new ArgumentException($"Unknown option(s): {string.Join(", ", unknown)}");
+    }
+
+    // The protocol is frozen (ADR-0018): no option changes seeds, scenarios or parameters.
+    var settings = new EvaluationSettings();
+    Console.WriteLine(string.Create(CultureInfo.InvariantCulture,
+        $"Evaluating {settings.Scenarios.Count} scenarios and {settings.BenfordFabricatedShares.Count} Benford shares on {settings.Seeds.Count} seeds each..."));
+
+    var run = EvaluationRunner.Run(settings);
+    var summary = EvaluationAggregator.Summarise(run);
+    await EvaluationReportWriter.WriteAsync(run, summary, output, CancellationToken.None);
+
+    Console.WriteLine($"Wrote evaluation.md, evaluation.json and per_ledger.csv to {Path.GetFullPath(output)}");
     return 0;
 }
 
