@@ -250,3 +250,62 @@ Rates are set in the config and recorded per run in `manifest.json`.
 **Decision.** (c). The format we accept is deliberately narrow: comma delimiter, optional double quotes, doubled quotes as escape, LF or CRLF line endings. That takes about 100 lines plus unit tests.
 
 **Consequences.** No dependency, and every line is explainable. All type conversion was already hand-written and strict (amounts, dates, enums), because a library's lenient number parsing would accept "1250,00" as 125000. Costs: no SIMD speed (not needed at ledger sizes in the hundreds of thousands of lines), and parser edge cases are now our responsibility, so they are covered by `CsvRecordReaderTests`.
+
+---
+
+## ADR-0015: Detector contract and finding model (status: proposed)
+
+**Context.** Every test must be runnable from the API, the UI, the working paper and the evaluation harness in the same way. Its output must be scoreable against the ground truth and readable by an auditor.
+
+**Decision.**
+
+```csharp
+public interface IDetector
+{
+    DetectorDescriptor Descriptor { get; }                 // audit framing, see below
+    DetectorResult Run(IReadOnlyList<JournalEntry> ledger); // pure function of the ledger
+}
+```
+
+- **Input**: the whole validated ledger in memory. The CSV is *streamed* while parsing and validating. The analysis itself needs the full population (duplicates, per-account medians, sequences), so it runs in memory. Detectors are synchronous and CPU-bound; async is used only for I/O at the edges (API, file reading). Each detector applies its own **population scope**, e.g. "purchase invoices", and reports it.
+- **`Finding`**: `DetectorId`, `EntryIds` (one entry, or several for a pair or group; empty for a sequence gap), `DocumentReference` (series + number, for gaps), `Score` (for ranking within a detector; higher means more unusual) and `Reason` (one sentence in plain language with the numbers, e.g. "Amount 4,987.20 is 99.7% of the 5,000 approval limit").
+- **`DetectorResult`**: the population scope and size (count and total amount), the findings, and **applicability warnings** (e.g. "Benford: only 312 amounts; results unreliable"). Population-level detectors (Benford) add a typed statistics object.
+- **`DetectorDescriptor`** holds the audit framing that the working paper prints: name, objective, related assertion(s), what a finding does and does **not** indicate, the follow-up procedure, when not to use the test, and the parameters with their values.
+- **No randomness, no I/O, no ground truth** in any detector. The same ledger always gives the same findings in the same order.
+- Parameters are immutable `record` options with the defaults from ADR-0016. Through dependency injection, the web host can override them per engagement, e.g. the client's actual approval limits.
+
+**Evaluation contract (input for M3).** A detector is scored only on the anomaly types it targets, and only within its own population scope. A finding hits an anomaly when it contains one of the anomaly's entry ids (or its document reference, for gaps). Findings on `counterpart` entries are neither true nor false positives. Benford is scored at ledger level (ADR-0009).
+
+**Consequences.** One shape for every consumer; detectors are trivially unit-testable (list in, result out). Memory, not disk, limits ledger size; the practical limit will be measured in M3/M4 and documented.
+
+---
+
+## ADR-0016: Detector catalogue with parameters fixed before evaluation (status: proposed)
+
+**Context.** ADR-0009 requires parameters to be fixed before the evaluation runs, and chosen for audit reasons, not to match the generator. Where a parameter happens to overlap with a generator setting, that is stated below.
+
+| # | Detector | Population | Rule (fixed parameters) | Assertion | Follow-up |
+|---|---|---|---|---|---|
+| 1 | **Benford first digit + first-two digits** | Purchase-invoice amounts ≥ 10.00 (payments excluded: they repeat invoice amounts) | MAD against ADR-0010 thresholds (primary conclusion). Chi-square and z per digit (with continuity correction) are reported as supporting statistics, because chi-square rejects almost any large sample. First-two-digit combinations with z > 2.576 (p < 0.01) and more than expected are listed as "spikes" for drill-down. **No entry-level findings.** | Occurrence / accuracy (screening only) | Drill down into spike digits, select items, vouch to invoices |
+| 2 | **Duplicate invoices** | Purchase invoices | Pair of invoices from the same vendor with (A) the same normalised invoice number (uppercase, only letters and digits, leading zeros removed), or (B) a different number but an amount within 0.5% and a document date within 30 days | Occurrence | Vouch both to source documents; check for a credit note or a recovery of the overpayment |
+| 3 | **Threshold-hugging** | Manual purchase invoices and journals | Amount in [95%, 100%) of an approval limit (default limits 5,000 / 25,000, replaced by the client's actual limits) | Occurrence; approval control | Inspect approval evidence; check whether related invoices exist |
+| 4 | **Split purchases** | Purchase invoices | ≥ 2 invoices from one vendor within 7 calendar days, each between 30% and 100% of a limit, together ≥ the limit | Occurrence; approval control | Compare with purchase orders; ask whether it was one purchase |
+| 5 | **Round amounts** | Manual purchase invoices and journals | Amount ≥ 1,000 and a multiple of 100. Score is higher for multiples of 1,000 | Accuracy / valuation (estimates) | Ask for the basis of the estimate; vouch to a calculation |
+| 6 | **Off-hours postings** | Manual entries only | Posting date on a Saturday, Sunday or Belgian public holiday | Occurrence (unusual posting pattern) | Ask the preparer; inspect support and approval |
+| 7 | **Document-number sequence** | All series | Missing numbers between the series' minimum and maximum (gaps), and numbers used more than once (reuse) | Completeness (gaps), occurrence (reuse) | Ask for voided or cancelled documents; inspect both documents of a reuse |
+| 8 | **Account outliers** | Purchase invoices, per debit account with ≥ 30 entries | Modified z-score > 3.5 on the **logarithm** of the amount: M = 0.6745 (x − median) / MAD (Iglewicz & Hoaglin 1993, via NIST e-Handbook §1.3.5.17). Log scale because financial amounts are right-skewed | Accuracy / occurrence | Vouch to invoice and contract; check the account coding |
+
+**Known overlaps with the generator, stated openly.**
+- Duplicates: the hard variant shifts the amount by at most 1 euro. Any sensible tolerance (here 0.5%) covers that, and so would a re-keying error in real life.
+- Threshold-hugging: the 95% band equals the generator's easy variant. It is the most common band in practice. The hard variant (90–95%) is deliberately **outside** it, so we expect low recall there.
+
+**Expected consequences (analytical, to be confirmed by measurement in M3).**
+- *Outliers.* For a log-normal account with σ, an amount *k* times the median has M ≈ ln(k) / σ.
+  - Easy outliers (k = 20, ln k ≈ 3.0) are only flagged in accounts with σ < 0.86: utilities, equipment and travel, not raw materials, maintenance or IT.
+  - Hard outliers (k = 5, ln k ≈ 1.6) need σ < 0.46: none.
+  - So recall on outliers will be low. This is a statistical fact about heavy-tailed accounts, not a bug, and we will not "fix" it by tuning.
+- *Round amounts* cannot separate injected round journals from round accrual estimates, so expect low precision.
+- *Off-hours* ignores automated postings, so the Saturday sales batches never appear. This relies on the `source` field being reliable, which is itself an assumption to test in a real engagement.
+- *Duplicates* rule B (30 days) will flag some recurring monthly invoices: expected false positives.
+
+**Consequences.** These values are now frozen for the evaluation. Changing one later requires a new ADR and a re-run of the whole evaluation, with both results reported.
