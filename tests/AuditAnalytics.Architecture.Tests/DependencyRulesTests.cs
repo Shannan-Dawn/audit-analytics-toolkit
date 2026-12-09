@@ -11,6 +11,7 @@ public sealed class DependencyRulesTests
 {
     private static readonly string[] _forbiddenForCore =
     [
+        "AuditAnalytics.Csv",
         "AuditAnalytics.Generator",
         "AuditAnalytics.Evaluation",
         "AuditAnalytics.Reporting",
@@ -20,7 +21,7 @@ public sealed class DependencyRulesTests
     ];
 
     [Fact]
-    public void Core_does_not_reference_generator_web_or_reporting_assemblies()
+    public void Core_does_not_reference_file_format_generator_web_or_reporting_assemblies()
     {
         var referenced = typeof(BelgianPublicHolidays).Assembly
             .GetReferencedAssemblies()
@@ -28,5 +29,32 @@ public sealed class DependencyRulesTests
 
         referenced.Should().NotContain(name =>
             _forbiddenForCore.Any(forbidden => name.StartsWith(forbidden, StringComparison.Ordinal)));
+    }
+
+    /// <summary>
+    /// The compiler drops references that are never used, so the assembly check above cannot see
+    /// a reference that was added but not used yet. This check reads the project file itself.
+    /// </summary>
+    [Fact]
+    public void Core_project_file_has_no_project_or_package_references()
+    {
+        var projectFile = Path.Combine(FindRepositoryRoot(), "src", "AuditAnalytics.Core", "AuditAnalytics.Core.csproj");
+
+        var content = File.ReadAllText(projectFile);
+
+        content.Should().NotContain("<ProjectReference").And.NotContain("<PackageReference");
+    }
+
+    private static string FindRepositoryRoot()
+    {
+        for (var dir = new DirectoryInfo(AppContext.BaseDirectory); dir is not null; dir = dir.Parent)
+        {
+            if (File.Exists(Path.Combine(dir.FullName, "AuditAnalytics.slnx")))
+            {
+                return dir.FullName;
+            }
+        }
+
+        throw new InvalidOperationException("Repository root (AuditAnalytics.slnx) not found above the test output directory.");
     }
 }

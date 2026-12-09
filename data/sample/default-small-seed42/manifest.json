@@ -1,0 +1,55 @@
+{
+  "generator_version": "0.1.0",
+  "seed": 42,
+  "config": {
+    "scenario": "default",
+    "fiscal_year": 2025,
+    "vendor_count": 30,
+    "purchase_invoice_count": 500,
+    "sales_invoice_count": 150,
+    "manual_journals_per_month": 5,
+    "second_approver_limit": 5000,
+    "cfo_approval_limit": 25000,
+    "lookalikes": {
+      "saturday_batch_week_share": 0.15,
+      "round_accrual_share": 0.3,
+      "one_off_large_purchase_share": 0.005,
+      "recurring_vendor_count": 3
+    },
+    "anomalies": {
+      "duplicate_invoice": 5,
+      "threshold_hugging": 4,
+      "split_purchase": 2,
+      "round_amount": 3,
+      "off_hours_posting": 3,
+      "sequence_gap": 1,
+      "sequence_duplicate": 1,
+      "account_outlier": 3
+    },
+    "hard_variant_share": 0.5,
+    "fabricated_amount_share": 0
+  },
+  "entry_count": 1298,
+  "line_count": 2596,
+  "label_counts": {
+    "ACCOUNT_OUTLIER/anomaly": 3,
+    "ACCOUNT_OUTLIER/benign_lookalike": 3,
+    "DUPLICATE_INVOICE/anomaly": 7,
+    "DUPLICATE_INVOICE/benign_lookalike": 36,
+    "DUPLICATE_INVOICE/counterpart": 8,
+    "OFF_HOURS_POSTING/anomaly": 3,
+    "OFF_HOURS_POSTING/benign_lookalike": 2,
+    "ROUND_AMOUNT/anomaly": 3,
+    "ROUND_AMOUNT/benign_lookalike": 26,
+    "SEQUENCE_DUPLICATE/anomaly": 1,
+    "SEQUENCE_DUPLICATE/counterpart": 1,
+    "SEQUENCE_GAP/anomaly": 1,
+    "SPLIT_PURCHASE/anomaly": 6,
+    "THRESHOLD_HUGGING/anomaly": 4,
+    "THRESHOLD_HUGGING/benign_lookalike": 12
+  },
+  "sha256": {
+    "ledger.csv": "743f9b267fe09ea9350e827083a6e3e234e49c49076e6d7a0d3304801aeed1da",
+    "ground_truth/ground_truth.csv": "570cb0e84ff89ba5991abab625b2aae63f32a9a2c627f17620cf115a4198a7f4"
+  }
+}

@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <Description>Strict reading and writing of the ledger CSV format (docs/DECISIONS.md ADR-0011).</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="AuditAnalytics.Csv.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../AuditAnalytics.Core/AuditAnalytics.Core.csproj" />
+  </ItemGroup>
+
+</Project>
