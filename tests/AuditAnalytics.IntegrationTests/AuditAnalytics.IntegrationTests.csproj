@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Deliberately no reference to the Generator: these tests run detectors on a ledger file and never see ground truth. -->
+  <ItemGroup>
+    <ProjectReference Include="../../src/AuditAnalytics.Csv/AuditAnalytics.Csv.csproj" />
+  </ItemGroup>
+
+</Project>

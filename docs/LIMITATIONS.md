@@ -8,6 +8,7 @@ Known limitations, kept up to date as the project grows. If something here is fi
 - The generator models one entity, one currency (EUR) and one fiscal calendar. There is no VAT, no customer receipts, no intercompany and no foreign currency (ADR-0012).
 - The clean ledger is close to Benford's distribution **by construction** (log-normal mixtures; the measured MAD on clean ledgers is TODO, produced by the evaluation in M3). Benford's false-alarm rate measured here is therefore optimistic.
 - Hard anomaly variants and benign look-alikes are our own design. They make the evaluation less circular, not realistic. See docs/DATA_GENERATION.md.
+- The generator has no legitimate manual weekend postings and no voided or cancelled documents. The off-hours and document-sequence detectors therefore face no look-alikes, and their precision on this data says nothing about real ledgers.
 - The fabricated-amounts model (uniform amounts) is an assumption about how people invent numbers, not an empirical finding.
 
 ## Methodology
@@ -15,6 +16,8 @@ Known limitations, kept up to date as the project grows. If something here is fi
 - **An anomaly is a lead, not a conclusion.** None of the tests can establish error or fraud; they only select items for follow-up by an auditor.
 - Benford MAD thresholds currently come from secondary sources (see ADR-0010).
 - Only Belgian national public holidays are modelled (ADR-0007).
+- Detector parameters were fixed before evaluation (ADR-0016) and are not tuned to the synthetic data. A plausibility run (not a measured result) already showed that the near-duplicate rule and the split-purchase detector flag many legitimate invoices from high-volume vendors.
+- The Benford detector refuses a ledger without purchase invoices of at least 10.00, instead of returning an empty result.
 
 ## Engineering
 
