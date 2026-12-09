@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <Description>Evaluation harness (ADR-0018): runs detectors on generated ledgers and scores their findings against the ground truth.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="AuditAnalytics.Evaluation.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../AuditAnalytics.Generator/AuditAnalytics.Generator.csproj" />
+  </ItemGroup>
+
+</Project>

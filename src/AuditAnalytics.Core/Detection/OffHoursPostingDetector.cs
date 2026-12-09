@@ -24,9 +24,11 @@ public sealed class OffHoursPostingDetector : IDetector
         Parameters = new Dictionary<string, string> { ["calendar"] = "Monday-Friday, excluding Belgian national public holidays" },
     };
 
+    public bool IsInScope(JournalEntry entry) => entry.Source == PostingSource.Manual;
+
     public DetectorResult Run(IReadOnlyList<JournalEntry> ledger)
     {
-        var population = ledger.Where(e => e.Source == PostingSource.Manual).ToList();
+        var population = ledger.Where(IsInScope).ToList();
         var findings = population
             .Where(e => !BelgianWorkingDays.IsWorkingDay(e.PostingDate))
             .Select(e => new Finding(Id, [e.EntryId], null, 1.0, Reason(e.PostingDate)));

@@ -46,3 +46,16 @@ jobs:
           tar -xzf "$archive" gitleaks
       - name: Scan git history
         run: ./gitleaks git --redact --verbose .
+
+  evaluation-reproducible:
+    # Every number in results/ (and therefore in the README) must be reproducible from the code.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+      - name: Re-run the evaluation (ADR-0018)
+        run: dotnet run --project src/AuditAnalytics.Cli -c Release -- evaluate --out results
+      - name: Fail if committed results differ
+        run: git diff --exit-code -- results/

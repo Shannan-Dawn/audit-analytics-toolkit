@@ -7,7 +7,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="../AuditAnalytics.Generator/AuditAnalytics.Generator.csproj" />
+    <ProjectReference Include="../AuditAnalytics.Evaluation/AuditAnalytics.Evaluation.csproj" />
   </ItemGroup>
 
 </Project>

@@ -11,6 +11,9 @@ public interface IDetector
 {
     DetectorDescriptor Descriptor { get; }
 
+    /// <summary>Whether an entry belongs to this test's population (used by Run and by the evaluation).</summary>
+    bool IsInScope(JournalEntry entry);
+
     DetectorResult Run(IReadOnlyList<JournalEntry> ledger);
 }
 

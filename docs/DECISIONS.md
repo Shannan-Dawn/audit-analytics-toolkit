@@ -276,6 +276,8 @@ public interface IDetector
 
 **Evaluation contract (input for M3).** A detector is scored only on the anomaly types it targets, and only within its own population scope. A finding hits an anomaly when it contains one of the anomaly's entry ids (or its document reference, for gaps). Findings on `counterpart` entries are neither true nor false positives. Benford is scored at ledger level (ADR-0009).
 
+**Amendment (M3).** `IDetector` also exposes `bool IsInScope(JournalEntry)`, the population predicate that `Run` uses. The evaluation needs it to decide whether an anomaly is a positive for a detector, and putting the predicate in one place means the scope cannot drift between `Run` and the evaluation.
+
 **Consequences.** One shape for every consumer; detectors are trivially unit-testable (list in, result out). Memory, not disk, limits ledger size; the practical limit will be measured in M3/M4 and documented.
 
 ---
@@ -321,3 +323,74 @@ public interface IDetector
 **Decision.** (b), as approved in M2 planning. Numerical special functions are easy to get subtly wrong, and a widely used library is more defensible than our own version. The architecture test now allows exactly this one package, from an explicit allow-list.
 
 **Consequences.** One dependency with a stale stable release. It is only used for the chi-square p-value, which is a supporting statistic (MAD is the primary Benford conclusion), and it is checked against published 1% and 5% critical values. If MathNet becomes unusable, option (a) is a contained replacement.
+
+---
+
+## ADR-0018: Evaluation protocol
+
+**Context.** ADR-0009 fixed the outline (look-alikes, disjoint seeds, mean and spread). This ADR fixes the exact scoring rules **before** any evaluation number exists, so the rules cannot be chosen to flatter the results.
+
+**Seeds and scenarios.**
+- Development seeds used so far: 1–4, 42 and 100–109 (tests, sample data and the M2 plausibility run). **Evaluation seeds: 1001–1030**, never used before.
+- Entry-level evaluation: scenarios `clean`, `default` and `hard`, 30 full-size ledgers each.
+- Benford ledger-level evaluation: the `clean` scenario with `FABRICATED_AMOUNTS` shares of 0%, 2%, 5%, 10% and 20%, 30 ledgers each.
+- Detectors receive only `GeneratedLedger.Entries`. The harness holds the ground truth and never passes it on. Detectors use the parameters of ADR-0016 (`DetectorOptions.Default`).
+
+**Which anomaly types each detector targets.**
+
+| Detector | Target types |
+|---|---|
+| DUPLICATE_INVOICE | DUPLICATE_INVOICE |
+| THRESHOLD_HUGGING | THRESHOLD_HUGGING |
+| SPLIT_PURCHASE | SPLIT_PURCHASE |
+| ROUND_AMOUNT | ROUND_AMOUNT |
+| OFF_HOURS_POSTING | OFF_HOURS_POSTING |
+| DOCUMENT_SEQUENCE | SEQUENCE_GAP, SEQUENCE_DUPLICATE |
+| ACCOUNT_OUTLIER | ACCOUNT_OUTLIER |
+| BENFORD | FABRICATED_AMOUNTS (ledger level only) |
+
+**Recall (per detector, per target type, per variant).**
+- The unit is the anomaly **group** (`group_id`): a split purchase with three parts is one anomaly, not three.
+- A group is a *positive for a detector* when at least one of its `anomaly` entries lies inside that detector's population scope, or, for `SEQUENCE_GAP`, always.
+- The group is *detected* when at least one finding contains one of those entries, or the gap's document reference.
+- Recall = detected positives / positives.
+
+**Precision (per detector).**
+- The unit is the **finding**, because a finding is what an auditor reviews.
+- A finding is a **true positive** when it contains at least one entry labelled `anomaly` of *any* type (or matches a gap's document reference). Flagging a genuine anomaly of another type is still a useful lead for an auditor.
+- The share of true positives that hit the detector's *own* target types is reported next to it.
+- A finding whose labelled entries are only `counterpart` entries is **neutral**: excluded from precision.
+- Every other finding is a **false positive**.
+- Precision = TP / (TP + FP).
+
+**False positives explained.** Each false positive is attributed to the `benign_lookalike` type of the entries it contains, or to "unlabelled" when it contains no look-alike. This shows *why* a detector is noisy.
+
+**Toolkit overall (union of the seven entry-level detectors).**
+- Recall over all anomaly groups: a group is detected when any detector detects it.
+- Precision at entry level: flagged entries labelled `anomaly` divided by flagged entries that are not counterparts. Entry level avoids counting overlapping findings from different detectors twice.
+
+**Benford at ledger level.**
+- An *alarm* is a "Nonconformity" conclusion. It is reported separately for the first-digit test and the first-two-digits test.
+- At share 0% the alarm rate is the false-alarm rate; at higher shares it is the detection rate.
+
+**Cost of review (assumption, clearly labelled).**
+- Every finding is assumed to take **10 minutes** to review: retrieve documents, assess, document.
+- The harness reports review hours per ledger, false positives per 10,000 entries, and hours spent per true positive.
+- The 10 minutes is a parameter of the harness, not a measured value.
+
+**Statistics.**
+- Mean and sample standard deviation over the 30 ledgers of each scenario.
+- When a detector produces no findings on a ledger, its precision is undefined for that ledger. Such ledgers are left out of that mean, and the number of ledgers used is reported.
+- Pooled totals (sums of TP, FP and FN over all ledgers) are reported as well.
+
+**Reproducibility.**
+- One command writes `results/evaluation.md` (the README table), `results/evaluation.json` and `results/per_ledger.csv`:
+
+  ```bash
+  dotnet run --project src/AuditAnalytics.Cli -c Release -- evaluate --out results
+  ```
+
+- The files contain no timestamps or machine-specific data, so the same code produces byte-identical files.
+- A CI job re-runs the evaluation and fails if `results/` differs from what is committed. A number in the README can then never drift from the code.
+
+**Consequences.** These rules are frozen. Any later change needs a new ADR, and the old and new numbers are both reported.

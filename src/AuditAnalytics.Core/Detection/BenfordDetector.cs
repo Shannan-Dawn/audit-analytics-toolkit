@@ -47,9 +47,11 @@ public sealed class BenfordDetector(BenfordOptions options) : IDetector
         },
     };
 
+    public bool IsInScope(JournalEntry entry) => entry.Series == DocumentSeries.PI && entry.Amount >= options.MinimumAmount;
+
     public DetectorResult Run(IReadOnlyList<JournalEntry> ledger)
     {
-        var population = ledger.Where(e => e.Series == DocumentSeries.PI && e.Amount >= options.MinimumAmount).ToList();
+        var population = ledger.Where(IsInScope).ToList();
         var warnings = Warnings(population);
 
         if (population.Count == 0)

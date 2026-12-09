@@ -35,9 +35,11 @@ public sealed class SplitPurchaseDetector(SplitPurchaseOptions options) : IDetec
         },
     };
 
+    public bool IsInScope(JournalEntry entry) => entry.Series == DocumentSeries.PI && entry.VendorId is not null;
+
     public DetectorResult Run(IReadOnlyList<JournalEntry> ledger)
     {
-        var population = ledger.Where(e => e.Series == DocumentSeries.PI && e.VendorId is not null).ToList();
+        var population = ledger.Where(IsInScope).ToList();
         var findings = new List<Finding>();
         var used = new HashSet<string>(StringComparer.Ordinal);
 

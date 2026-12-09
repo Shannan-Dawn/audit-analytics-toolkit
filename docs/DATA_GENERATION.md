@@ -37,7 +37,7 @@ Amounts are log-normal: `median × exp(σ·Z)` with Z standard normal, rounded t
 | Travel | 615000 | 180 | 0.8 | 20% |
 | Equipment | 240000 | 9,000 | 0.8 | 5% |
 
-**Consequence for Benford.** A mixture of log-normals with these spreads covers several orders of magnitude, so a clean ledger is expected to be close to Benford's first-digit distribution (measured value: TODO, produced by the evaluation in M3). That closeness is a consequence of this modelling assumption, not evidence that a detector works. Real ledgers may conform less well.
+**Consequence for Benford.** A mixture of log-normals with these spreads covers several orders of magnitude, so a clean ledger was expected to be close to Benford's first-digit distribution. Measured over the 30 clean evaluation ledgers, the first-digit MAD is 0.0067 ± 0.0034 (`results/evaluation.md`, Benford table, 0% row): "Acceptable" on average, with large differences between ledgers. Vendor volume is Zipf-distributed, so the largest vendor supplies a large share of all invoices; when that vendor's category has a narrow amount distribution (e.g. utilities, σ 0.5), the whole population moves away from Benford. Whatever closeness there is, is a consequence of this modelling assumption, not evidence that a detector works. Real ledgers may conform less well.
 
 ## Business processes
 
