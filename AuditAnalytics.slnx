@@ -5,6 +5,7 @@
     <Project Path="src/AuditAnalytics.Csv/AuditAnalytics.Csv.csproj" />
     <Project Path="src/AuditAnalytics.Evaluation/AuditAnalytics.Evaluation.csproj" />
     <Project Path="src/AuditAnalytics.Generator/AuditAnalytics.Generator.csproj" />
+    <Project Path="src/AuditAnalytics.Reporting/AuditAnalytics.Reporting.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/AuditAnalytics.Architecture.Tests/AuditAnalytics.Architecture.Tests.csproj" />
@@ -13,5 +14,6 @@
     <Project Path="tests/AuditAnalytics.Evaluation.Tests/AuditAnalytics.Evaluation.Tests.csproj" />
     <Project Path="tests/AuditAnalytics.Generator.Tests/AuditAnalytics.Generator.Tests.csproj" />
     <Project Path="tests/AuditAnalytics.IntegrationTests/AuditAnalytics.IntegrationTests.csproj" />
+    <Project Path="tests/AuditAnalytics.Reporting.Tests/AuditAnalytics.Reporting.Tests.csproj" />
   </Folder>
 </Solution>
