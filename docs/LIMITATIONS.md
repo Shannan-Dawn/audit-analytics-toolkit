@@ -18,7 +18,8 @@ Known limitations, kept up to date as the project grows. If something here is fi
 - Benford MAD thresholds currently come from secondary sources (see ADR-0010).
 - Only Belgian national public holidays are modelled (ADR-0007).
 - Detector parameters were fixed before evaluation (ADR-0016) and are not tuned to the synthetic data. A plausibility run (not a measured result) already showed that the near-duplicate rule and the split-purchase detector flag many legitimate invoices from high-volume vendors.
-- The Benford detector refuses a ledger without purchase invoices of at least 10.00, instead of returning an empty result.
+- The Benford test is reported as "not applicable" on a ledger without purchase invoices of at least 10.00 (ADR-0019); the other tests still run.
+- The duplicate-invoice rule B (same vendor, amount within 0.5%, within 30 days) also flags consecutive invoice numbers from the same vendor about a month apart, i.e. ordinary recurring bills. Excluding consecutive invoice numbers would likely cut its false positives, but the parameters are frozen for the evaluation (ADR-0016, ADR-0018); a change needs a new ADR and a re-run, with old and new numbers both reported.
 
 ## Engineering
 
@@ -26,3 +27,12 @@ Known limitations, kept up to date as the project grows. If something here is fi
 
 - No persistence: findings are not stored between sessions (ADR-0002).
 - No authentication: the web app is a local or demo tool, not a multi-user service.
+
+## Web application and working paper
+
+- No sign-in, no rate limiting and no HTTPS configuration: the web host is meant to run locally (`localhost`) for a demo. Do not expose it to the internet as it is.
+- Analyses run in memory and nothing is stored (ADR-0002). A 20 MB upload limit protects memory, but a single analysis of a large file still runs on the request thread.
+- Excel column widths are fixed rather than measured, because measuring text needs fonts installed on the server.
+- The working paper is a review aid. It has no sign-off workflow, no version history and no cross-referencing to other audit files.
+- The UI is tested by an in-process smoke test (the page renders) and by hand in a browser; there are no automated end-to-end browser tests.
+

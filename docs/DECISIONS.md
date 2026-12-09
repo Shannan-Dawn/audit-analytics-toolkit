@@ -394,3 +394,67 @@ public interface IDetector
 - A CI job re-runs the evaluation and fails if `results/` differs from what is committed. A number in the README can then never drift from the code.
 
 **Consequences.** These rules are frozen. Any later change needs a new ADR, and the old and new numbers are both reported.
+
+---
+
+## ADR-0019: Analysis service and working paper
+
+**Status.** Accepted (2026-12-09). Defaults chosen by the assistant; Dawn asked to proceed without review rounds.
+
+**Context.** ADR-0003, ADR-0004 and ADR-0006 fixed the host (one ASP.NET Core process, Blazor Server) and the export library (ClosedXML). This ADR fixes what one analysis produces and what the working paper contains.
+
+**Decision.**
+- A new library `AuditAnalytics.Reporting` (references Core and Csv, never Generator or Evaluation) holds:
+  - `LedgerAnalyzer`, which reads a ledger CSV once, computes its SHA-256 and runs the eight detectors of `DetectorCatalog`;
+  - the Excel and Markdown working-paper writers.
+  The API, the UI and the CLI all call this one service.
+- A detector that cannot run on a ledger throws `DetectorNotApplicableException` (Core). The analyzer records the test as "not applicable" with the reason and runs the other tests. Benford on a ledger without purchase invoices was the known case (docs/LIMITATIONS.md).
+- **The working paper records which file was tested**: file name, SHA-256, number of entries, posting period and total debits. A reviewer can then prove the findings belong to that exact file.
+- Excel layout:
+  - `Cover`: scope, data, preparer, date and the disclaimer;
+  - `Summary`: one row per test, with an empty conclusion column;
+  - one sheet per test (`JET-01` … `JET-08`) with:
+    - the test's audit framing from `DetectorDescriptor`;
+    - its warnings;
+    - the findings, or the digit table for Benford;
+    - three columns left empty for the auditor: conclusion (drop-down list), comment, reviewed by.
+- Text from the ledger is always written as a text value, never as a formula, so a description such as `=HYPERLINK(...)` cannot execute (spreadsheet formula injection).
+- The date and preparer are inputs, not read from the clock, so the same inputs give the same content.
+- Markdown lists at most 25 findings per test and points to the Excel file for the rest.
+- HTML export is dropped from the MVP (amends ADR-0006). The UI is already HTML; printing it gives a PDF.
+
+**Dependencies.** ClosedXML 0.105.1 (MIT, checked on nuget.org on 2026-12-09). Its transitive packages are:
+- MIT: DocumentFormat.OpenXml 3.1.1, ClosedXML.Parser 2.0.0, ExcelNumberFormat 1.1.0, RBush.Signed 4.0.0, Microsoft.Bcl.HashCode 1.1.1;
+- Apache-2.0: SixLabors.Fonts 1.0.0.
+
+ClosedXML accepts SixLabors.Fonts `[1.0.0, 3.0.0)`. Versions 2 and later use the Six Labors Split License, which is not OSI-approved. NuGet resolves the lowest version in that range, so 1.0.0 is used. An architecture test fails if a restore ever resolves 2.x or later.
+
+**Consequences.** The working paper is a review aid, not an audit opinion; the cover says so.
+
+---
+
+## ADR-0020: REST API and UI contract
+
+**Status.** Accepted (2026-12-09), same basis as ADR-0019.
+
+**Decision.**
+- Endpoints, all stateless (ADR-0002): nothing is stored after the response.
+
+  | Method and path | Input | Output |
+  |---|---|---|
+  | `GET /api/detectors` | — | the eight test descriptors |
+  | `POST /api/analyses` | multipart field `file` (ledger CSV) | JSON: ledger facts, per test the result and all findings |
+  | `POST /api/working-papers?format=xlsx\|md` | multipart `file`, optional `preparedBy` | the working paper as a download |
+
+- Upload limit: 20 MB (a full-size generated ledger is far below that).
+- Error responses are RFC 9457 problem details:
+  - 400 for a format error, naming the CSV row;
+  - 413 for a file that is too large;
+  - 400 for a missing file or unknown format.
+- Antiforgery is disabled on the API endpoints. The API has no cookies or sign-in, so a cross-site request gains nothing a direct request could not do. The Blazor UI keeps the framework's defaults.
+- The UI shows only what a real user would have:
+  - it never reads ground truth;
+  - the Web project may not reference Generator or Evaluation, and an architecture test enforces this.
+- The UI offers the committed sample ledger (`data/sample/default-small-seed42`) so the demo works without a file.
+
+**Consequences.** API endpoints are tested in-process with `WebApplicationFactory` (Microsoft.AspNetCore.Mvc.Testing 10.0.16, MIT). The UI is checked by hand in a browser and by a smoke test that the home page renders.

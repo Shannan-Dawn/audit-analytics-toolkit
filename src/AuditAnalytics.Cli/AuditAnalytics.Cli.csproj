@@ -1,13 +1,14 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <Description>Command-line entry point: generate synthetic ledgers (and, later, run the evaluation).</Description>
+    <Description>Command-line entry point: generate synthetic ledgers, analyse a ledger and write a working paper, run the evaluation.</Description>
     <OutputType>Exe</OutputType>
     <AssemblyName>audit-analytics</AssemblyName>
   </PropertyGroup>
 
   <ItemGroup>
     <ProjectReference Include="../AuditAnalytics.Evaluation/AuditAnalytics.Evaluation.csproj" />
+    <ProjectReference Include="../AuditAnalytics.Reporting/AuditAnalytics.Reporting.csproj" />
   </ItemGroup>
 
 </Project>

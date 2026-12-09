@@ -1,19 +1,19 @@
 using System.Globalization;
 using AuditAnalytics.Core.Detection;
-using AuditAnalytics.Core.Ledger;
 using AuditAnalytics.Csv;
 using AuditAnalytics.Evaluation;
 using AuditAnalytics.Generator;
+using AuditAnalytics.Reporting;
 
 const string Usage = """
     Usage:
       audit-analytics generate --seed <n> --out <directory> [--scenario clean|default|hard] [--size full|small] [--fabricated-share <0..1>]
 
-      audit-analytics analyze --ledger <ledger.csv>
+      audit-analytics analyze --ledger <ledger.csv> [--working-paper <out.xlsx|out.md>] [--prepared-by <name>]
       audit-analytics evaluate --out <directory>
 
     generate writes ledger.csv, ground_truth/ground_truth.csv and manifest.json to <directory>.
-    analyze runs every detector on a ledger and prints a summary (it never reads ground truth).
+    analyze runs every detector on a ledger and prints a summary (it never reads ground truth); optionally writes a working paper.
     evaluate runs the frozen evaluation protocol (ADR-0018) and writes evaluation.md, evaluation.json and per_ledger.csv.
     """;
 
@@ -67,34 +67,59 @@ static async Task<int> GenerateAsync(Dictionary<string, string> options)
 static async Task<int> AnalyzeAsync(Dictionary<string, string> options)
 {
     var path = Required(options, "--ledger");
-    var unknown = options.Keys.Except(["--ledger"]).ToArray();
+    var unknown = options.Keys.Except(["--ledger", "--working-paper", "--prepared-by"]).ToArray();
     if (unknown.Length > 0)
     {
         throw new ArgumentException($"Unknown option(s): {string.Join(", ", unknown)}");
     }
 
-    var ledger = new List<JournalEntry>();
-    using (var reader = new StreamReader(path))
+    LedgerAnalysis analysis;
+    await using (var file = File.OpenRead(path))
     {
-        await foreach (var entry in LedgerCsvReader.ReadAsync(reader, CancellationToken.None))
-        {
-            ledger.Add(entry);
-        }
+        analysis = await LedgerAnalyzer.AnalyzeAsync(file, path, DetectorOptions.Default, CancellationToken.None);
     }
 
-    Console.WriteLine(string.Create(CultureInfo.InvariantCulture, $"{ledger.Count} entries read from {path}"));
+    Console.WriteLine(string.Create(CultureInfo.InvariantCulture, $"{analysis.Ledger.EntryCount} entries read from {path} (SHA-256 {analysis.Ledger.Sha256})"));
     Console.WriteLine();
-    Console.WriteLine($"{"Detector",-20} {"Population",10} {"Findings",9}  Warnings");
-    foreach (var detector in DetectorCatalog.Create(DetectorOptions.Default))
+    Console.WriteLine($"{"Ref",-7} {"Detector",-20} {"Population",10} {"Findings",9}  Warnings");
+    foreach (var test in analysis.Tests)
     {
-        var result = detector.Run(ledger);
+        if (test.Result is not { } result)
+        {
+            Console.WriteLine($"{test.Reference,-7} {test.Descriptor.Id,-20} not applicable: {test.NotApplicableReason}");
+            continue;
+        }
+
         Console.WriteLine(string.Create(CultureInfo.InvariantCulture,
-            $"{result.DetectorId,-20} {result.PopulationCount,10} {result.Findings.Count,9}  {result.Warnings.Count}"));
+            $"{test.Reference,-7} {result.DetectorId,-20} {result.PopulationCount,10} {result.Findings.Count,9}  {result.Warnings.Count}"));
         if (result is BenfordResult benford)
         {
             Console.WriteLine(string.Create(CultureInfo.InvariantCulture,
-                $"{"",-20} first digit MAD {benford.FirstDigit.Mad:0.0000} ({benford.FirstDigit.Conformity}), first two digits MAD {benford.FirstTwoDigits.Mad:0.0000} ({benford.FirstTwoDigits.Conformity}), {benford.Spikes.Count} spikes"));
+                $"{"",-28} first digit MAD {benford.FirstDigit.Mad:0.0000} ({benford.FirstDigit.Conformity}), first two digits MAD {benford.FirstTwoDigits.Mad:0.0000} ({benford.FirstTwoDigits.Conformity}), {benford.Spikes.Count} spikes"));
         }
+    }
+
+    if (options.TryGetValue("--working-paper", out var output))
+    {
+        var context = new WorkingPaperContext(options.GetValueOrDefault("--prepared-by", string.Empty), DateOnly.FromDateTime(DateTime.UtcNow));
+        switch (Path.GetExtension(output).ToUpperInvariant())
+        {
+            case ".XLSX":
+                await using (var stream = File.Create(output))
+                {
+                    ExcelWorkingPaper.Write(analysis, context, stream);
+                }
+
+                break;
+            case ".MD":
+                await File.WriteAllTextAsync(output, MarkdownWorkingPaper.Write(analysis, context));
+                break;
+            default:
+                throw new ArgumentException("--working-paper must end in .xlsx or .md.");
+        }
+
+        Console.WriteLine();
+        Console.WriteLine($"Wrote working paper to {Path.GetFullPath(output)}");
     }
 
     return 0;
