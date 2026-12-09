@@ -9,8 +9,8 @@ public sealed record WorkingPaperContext(string PreparedBy, DateOnly Date)
     public string PreparedByOrBlank => string.IsNullOrWhiteSpace(PreparedBy) ? "(not stated)" : PreparedBy.Trim();
 }
 
-/// <summary>Fixed wording shared by the Excel and Markdown working papers.</summary>
-internal static class WorkingPaperText
+/// <summary>Fixed wording shared by the working papers, the API and the UI.</summary>
+public static class WorkingPaperText
 {
     public const string Title = "Journal-entry testing: working paper";
 
@@ -28,7 +28,7 @@ internal static class WorkingPaperText
     {
         null => "Not applicable",
         { Findings.Count: 0 } and not BenfordResult => "No findings",
-        BenfordResult b => DetectionHelpers.Text($"First digit: {b.FirstDigit.Conformity}; first two digits: {b.FirstTwoDigits.Conformity}"),
+        BenfordResult b => DetectionHelpers.Text($"First digit: {Conformity(b.FirstDigit.Conformity)}; first two digits: {Conformity(b.FirstTwoDigits.Conformity)}"),
         var r => string.Create(CultureInfo.InvariantCulture, $"{r.Findings.Count} finding(s) to follow up"),
     };
 
@@ -37,7 +37,16 @@ internal static class WorkingPaperText
         : string.Create(CultureInfo.InvariantCulture, $"{facts.FirstPostingDate:yyyy-MM-dd} to {facts.LastPostingDate:yyyy-MM-dd}");
 
     public static string BenfordLine(BenfordTest test) => DetectionHelpers.Text(
-        $"N = {test.Count}; MAD = {test.Mad:0.0000} ({test.Conformity}); chi-square = {test.ChiSquare:0.00} with {test.DegreesOfFreedom} df, p = {test.PValue:0.0000}");
+        $"N = {test.Count}; MAD = {test.Mad:0.0000} ({Conformity(test.Conformity)}); chi-square = {test.ChiSquare:0.00} with {test.DegreesOfFreedom} df, p = {test.PValue:0.0000}");
+
+    public static string Conformity(BenfordConformity conformity) => conformity switch
+    {
+        BenfordConformity.Close => "close conformity",
+        BenfordConformity.Acceptable => "acceptable conformity",
+        BenfordConformity.MarginallyAcceptable => "marginally acceptable conformity",
+        BenfordConformity.Nonconformity => "nonconformity",
+        _ => throw new ArgumentOutOfRangeException(nameof(conformity)),
+    };
 
     public static string Assertions(DetectorDescriptor d) => string.Join(", ", d.Assertions);
 

@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <Description>One ASP.NET Core host for the REST API and the Blazor Server UI (ADR-0003, ADR-0020). Never references the generator or ground truth.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../AuditAnalytics.Reporting/AuditAnalytics.Reporting.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The committed sample ledger, so the demo works without a file of your own. Ground truth is deliberately not copied. -->
+    <None Include="../../data/sample/default-small-seed42/ledger.csv" Link="SampleData/ledger.csv" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

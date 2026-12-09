@@ -1,0 +1,34 @@
+@* First-digit distribution: bars are observed shares, dots are Benford's expected shares. *@
+<figure class="benford">
+    <svg viewBox="0 0 @Width @Height" role="img" aria-label="First-digit distribution compared with Benford's law">
+        @for (var i = 0; i < Test.Rows.Count; i++)
+        {
+            var row = Test.Rows[i];
+            var x = Left + (i * Slot);
+            var barHeight = Scale(row.Actual);
+            <rect class="bar" x="@F(x + 6)" y="@F(Bottom - barHeight)" width="@F(Slot - 12)" height="@F(barHeight)">
+                <title>@row.Digits: observed @row.Actual.ToString("0.0%", CultureInfo.InvariantCulture), expected @row.Expected.ToString("0.0%", CultureInfo.InvariantCulture)</title>
+            </rect>
+            <circle class="expected" cx="@F(x + (Slot / 2))" cy="@F(Bottom - Scale(row.Expected))" r="4" />
+            @Label(x + (Slot / 2), Bottom + 16, row.Digits.ToString(CultureInfo.InvariantCulture), "middle")
+        }
+        <line class="axis" x1="@Left" x2="@F(Left + (9 * Slot))" y1="@Bottom" y2="@Bottom" />
+        @Label(Left, 12, Max.ToString("0%", CultureInfo.InvariantCulture), "start")
+    </svg>
+    <figcaption><span class="swatch bar"></span> observed &nbsp; <span class="swatch dot"></span> expected under Benford's law</figcaption>
+</figure>
+
+@code {
+    private const double Width = 480, Height = 220, Left = 30, Bottom = 190, Top = 20, Slot = 48;
+    private const double Max = 0.35;
+
+    [Parameter, EditorRequired] public BenfordTest Test { get; set; } = default!;
+
+    private static double Scale(double share) => Math.Min(share, Max) / Max * (Bottom - Top);
+
+    // Razor reserves <text> inside code blocks, so SVG labels are emitted as markup. Content is digits only.
+    private static MarkupString Label(double x, double y, string content, string anchor) =>
+        new($"<text x=\"{F(x)}\" y=\"{F(y)}\" text-anchor=\"{anchor}\">{System.Net.WebUtility.HtmlEncode(content)}</text>");
+
+    private static string F(double value) => value.ToString("0.#", CultureInfo.InvariantCulture);
+}

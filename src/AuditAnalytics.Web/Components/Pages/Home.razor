@@ -1,0 +1,222 @@
+@page "/"
+@using AuditAnalytics.Csv
+@inject IJSRuntime JS
+@inject TimeProvider Time
+
+<PageTitle>Audit Analytics Toolkit</PageTitle>
+
+<section class="card intro">
+    <h1>Test a general ledger</h1>
+    <p>
+        Upload a ledger CSV in the toolkit's format, or use the synthetic sample ledger.
+        Eight journal-entry tests run on it; every finding is a lead for follow-up, not a conclusion.
+    </p>
+    <div class="actions">
+        <label class="button">
+            Upload ledger CSV
+            <InputFile OnChange="UploadAsync" accept=".csv,text/csv" class="hidden-input" />
+        </label>
+        <button class="button secondary" @onclick="AnalyzeSampleAsync" disabled="@_busy">Use the sample ledger</button>
+        @if (_busy)
+        {
+            <span class="muted">Analysing…</span>
+        }
+    </div>
+    @if (_error is not null)
+    {
+        <p class="error" role="alert">@_error</p>
+    }
+</section>
+
+@if (_analysis is { } analysis)
+{
+    var ledger = analysis.Ledger;
+    <section class="card">
+        <h2>Ledger</h2>
+        <dl class="facts">
+            <dt>File</dt><dd>@ledger.FileName</dd>
+            <dt>Entries</dt><dd>@ledger.EntryCount.ToString("N0", CultureInfo.InvariantCulture)</dd>
+            <dt>Posting period</dt><dd>@WorkingPaperText.Period(ledger)</dd>
+            <dt>Total debits</dt><dd>@DetectionHelpers.Money(ledger.TotalDebit)</dd>
+            <dt>SHA-256</dt><dd><code>@ledger.Sha256</code></dd>
+        </dl>
+
+        <div class="export">
+            <label>Prepared by <input @bind="_preparedBy" maxlength="@UploadLimits.MaxPreparedByLength" placeholder="Your name" /></label>
+            <button class="button" @onclick='() => DownloadAsync("xlsx")'>Download working paper (Excel)</button>
+            <button class="button secondary" @onclick='() => DownloadAsync("md")'>Markdown</button>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>Tests</h2>
+        <table class="grid">
+            <thead>
+                <tr><th>Ref</th><th>Test</th><th class="num">Population</th><th class="num">Findings</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+                @foreach (var test in analysis.Tests)
+                {
+                    <tr class="@(test == _selected ? "selected" : null)" @onclick="() => Select(test)">
+                        <td>@test.Reference</td>
+                        <td><button class="link" @onclick="() => Select(test)">@test.Descriptor.Name</button></td>
+                        <td class="num">@(test.Result?.PopulationCount.ToString("N0", CultureInfo.InvariantCulture) ?? "n/a")</td>
+                        <td class="num">@(test.Result?.Findings.Count.ToString(CultureInfo.InvariantCulture) ?? "n/a")</td>
+                        <td>
+                            @WorkingPaperText.Status(test)
+                            @if (test.Result?.Warnings.Count > 0 || !test.IsApplicable)
+                            {
+                                <span class="badge" title="See the test's warnings">!</span>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </section>
+
+    @if (_selected is { } selected)
+    {
+        var d = selected.Descriptor;
+        <section class="card">
+            <h2>@selected.Reference @d.Name</h2>
+            <dl class="framing">
+                <dt>Objective</dt><dd>@d.Objective</dd>
+                <dt>Population</dt><dd>@d.Population</dd>
+                <dt>Assertions</dt><dd>@WorkingPaperText.Assertions(d)</dd>
+                <dt>A finding indicates</dt><dd>@d.FindingIndicates</dd>
+                <dt>A finding does not prove</dt><dd>@d.FindingDoesNotProve</dd>
+                <dt>Follow-up</dt><dd>@d.FollowUp</dd>
+                <dt>When not to use</dt><dd>@d.WhenNotToUse</dd>
+                <dt>Parameters</dt><dd>@WorkingPaperText.Parameters(d)</dd>
+            </dl>
+
+            @foreach (var warning in selected.Result?.Warnings ?? [selected.NotApplicableReason ?? string.Empty])
+            {
+                if (warning.Length > 0)
+                {
+                    <p class="warning">@warning</p>
+                }
+            }
+
+            @switch (selected.Result)
+            {
+                case BenfordResult benford:
+                    <p>First digit: @WorkingPaperText.BenfordLine(benford.FirstDigit)</p>
+                    <p>First two digits: @WorkingPaperText.BenfordLine(benford.FirstTwoDigits)</p>
+                    <BenfordChart Test="benford.FirstDigit" />
+                    break;
+                case { Findings.Count: 0 }:
+                    <p class="muted">No findings.</p>
+                    break;
+                case { } result:
+                    var views = FindingView.For(result, analysis.EntriesById);
+                    <table class="grid findings">
+                        <thead>
+                            <tr><th class="num">#</th><th class="num">Score</th><th>Entries</th><th>Document(s)</th><th>Date(s)</th><th>Vendor(s)</th><th class="num">Amount</th><th>Reason</th></tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var f in views.Take(_shown))
+                            {
+                                <tr>
+                                    <td class="num">@f.Number</td>
+                                    <td class="num">@f.Score.ToString("0.00", CultureInfo.InvariantCulture)</td>
+                                    <td>@string.Join(", ", f.EntryIds)</td>
+                                    <td>@f.Documents</td>
+                                    <td>@f.PostingDates</td>
+                                    <td>@f.Vendors</td>
+                                    <td class="num">@DetectionHelpers.Money(f.Amount)</td>
+                                    <td>@f.Reason</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                    @if (views.Count > _shown)
+                    {
+                        <p>
+                            Showing @_shown of @views.Count, highest score first.
+                            <button class="link" @onclick="() => _shown += PageSize">Show @PageSize more</button>
+                        </p>
+                    }
+                    break;
+            }
+        </section>
+    }
+}
+
+@code {
+    private const int PageSize = 50;
+
+    private LedgerAnalysis? _analysis;
+    private TestOutcome? _selected;
+    private string? _error;
+    private string _preparedBy = string.Empty;
+    private bool _busy;
+    private int _shown = PageSize;
+
+    private static string SamplePath => Path.Combine(AppContext.BaseDirectory, "SampleData", "ledger.csv");
+
+    private async Task UploadAsync(InputFileChangeEventArgs e)
+    {
+        if (e.File.Size > UploadLimits.MaxFileBytes)
+        {
+            Show(null, $"The file is larger than {UploadLimits.MaxFileBytes / 1024 / 1024} MB.");
+            return;
+        }
+
+        await AnalyzeAsync(() => e.File.OpenReadStream(UploadLimits.MaxFileBytes), e.File.Name);
+    }
+
+    private Task AnalyzeSampleAsync() => AnalyzeAsync(() => File.OpenRead(SamplePath), "sample-ledger-seed42.csv");
+
+    private async Task AnalyzeAsync(Func<Stream> open, string fileName)
+    {
+        _busy = true;
+        _error = null;
+        try
+        {
+            await using var stream = open();
+            Show(await LedgerAnalyzer.AnalyzeAsync(stream, fileName, DetectorOptions.Default, CancellationToken.None), null);
+        }
+        catch (LedgerFormatException ex)
+        {
+            Show(null, $"The file is not a valid ledger CSV. {ex.Message}");
+        }
+        catch (System.Text.DecoderFallbackException)
+        {
+            Show(null, "The file is not valid UTF-8 text.");
+        }
+        finally
+        {
+            _busy = false;
+        }
+    }
+
+    private void Show(LedgerAnalysis? analysis, string? error)
+    {
+        _analysis = analysis;
+        _error = error;
+        _selected = analysis?.Tests.FirstOrDefault(t => t.Result?.Findings.Count > 0);
+        _shown = PageSize;
+    }
+
+    private void Select(TestOutcome test)
+    {
+        _selected = test;
+        _shown = PageSize;
+    }
+
+    private async Task DownloadAsync(string format)
+    {
+        if (_analysis is null)
+        {
+            return;
+        }
+
+        var context = new WorkingPaperContext(_preparedBy, DateOnly.FromDateTime(Time.GetUtcNow().UtcDateTime));
+        var file = WorkingPaperFile.Create(_analysis, context, format);
+        using var stream = new MemoryStream(file.Content);
+        using var reference = new DotNetStreamReference(stream);
+        await JS.InvokeVoidAsync("downloadFileFromStream", file.FileName, file.ContentType, reference);
+    }
+}
