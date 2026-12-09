@@ -60,6 +60,8 @@ Verification facts below were checked on 2026-12-09 unless stated otherwise.
 
 **Consequences.** No licence ambiguity for anyone reusing the code. Risk: AwesomeAssertions is a younger fork; fallback is Shouldly (BSD-3-Clause).
 
+**Addendum (M0).** xunit.v3 4.x runs on Microsoft.Testing.Platform (MTP). The .NET 10 SDK refuses to run MTP projects through the old VSTest bridge, so `global.json` opts in with `"test": { "runner": "Microsoft.Testing.Platform" }`. `Microsoft.NET.Test.Sdk` and `xunit.runner.visualstudio` are therefore not needed and not referenced.
+
 ---
 
 ## ADR-0006: Excel export with ClosedXML, no PDF in the MVP

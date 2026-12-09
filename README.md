@@ -8,7 +8,7 @@ A C#/.NET toolkit that runs standard journal-entry tests (Benford's law, duplica
 
 ## Status
 
-- [ ] M0 Solution skeleton, CI, secret scanning
+- [x] M0 Solution skeleton, CI, secret scanning
 - [ ] M1 Synthetic ledger generator with ground truth
 - [ ] M2 Detection library (TDD)
 - [ ] M3 Evaluation harness and results
