@@ -136,7 +136,7 @@ Secondary sources: R `benford.analysis` 0.1.5 (`MAD.conformity()`), Python `benf
 
 | Column | Type | Required | Notes |
 |---|---|---|---|
-| `entry_id` | string | yes | `{series}-{year}-{number:000000}`, e.g. `PI-2025-000412` |
+| `entry_id` | string | yes | Unique system key, e.g. `JE-000412`. Deliberately **not** derived from the document number (see amendment below) |
 | `series` | enum | yes | `PI` purchase invoice, `PP` payment, `SI` sales invoice, `PR` payroll, `DP` depreciation, `JV` manual journal |
 | `document_number` | int | yes | Sequential per series and fiscal year; input for the sequence test |
 | `line_number` | int | yes | 1..n within the entry |
@@ -156,6 +156,8 @@ Secondary sources: R `benford.analysis` 0.1.5 (`MAD.conformity()`), Python `benf
 **Validations on load.** Required fields present; each entry balances (Σ debit = Σ credit); exactly one of debit/credit > 0 per line; dates parse; header fields identical across an entry's lines.
 
 **Consequences.** Realistic and familiar to auditors. The balance check is itself a first data-integrity procedure. Costs more than a flat table: amounts per entry are derived (the entry amount is its total debit).
+
+**Amendment (M1 implementation).** The first draft derived `entry_id` from series + document number. That breaks as soon as a document number is reused (`SEQUENCE_DUPLICATE`): two different documents would share one key and their lines would merge. Real ERPs separate an internal unique key from the business document number for the same reason. `entry_id` is now a unique key; `series` + `document_number` is the business number that may contain gaps or reuse. The lines of one entry must be contiguous in the file.
 
 ---
 
