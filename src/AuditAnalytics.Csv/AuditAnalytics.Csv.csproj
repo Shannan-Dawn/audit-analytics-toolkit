@@ -5,7 +5,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="CsvHelper" />
+    <InternalsVisibleTo Include="AuditAnalytics.Csv.Tests" />
   </ItemGroup>
 
   <ItemGroup>

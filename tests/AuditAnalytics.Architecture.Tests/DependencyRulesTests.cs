@@ -11,6 +11,7 @@ public sealed class DependencyRulesTests
 {
     private static readonly string[] _forbiddenForCore =
     [
+        "AuditAnalytics.Csv",
         "AuditAnalytics.Generator",
         "AuditAnalytics.Evaluation",
         "AuditAnalytics.Reporting",
@@ -20,7 +21,7 @@ public sealed class DependencyRulesTests
     ];
 
     [Fact]
-    public void Core_does_not_reference_generator_web_or_reporting_assemblies()
+    public void Core_does_not_reference_file_format_generator_web_or_reporting_assemblies()
     {
         var referenced = typeof(BelgianPublicHolidays).Assembly
             .GetReferencedAssemblies()

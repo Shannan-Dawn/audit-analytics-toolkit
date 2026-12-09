@@ -4,10 +4,6 @@
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
   </PropertyGroup>
   <ItemGroup>
-    <!-- CSV parsing: MS-PL OR Apache-2.0, checked 2026-12-09 -->
-    <PackageVersion Include="CsvHelper" Version="34.1.0" />
-  </ItemGroup>
-  <ItemGroup>
     <!-- Testing (licences checked 2026-12-09, see docs/DECISIONS.md ADR-0005) -->
     <PackageVersion Include="AwesomeAssertions" Version="9.6.0" />
     <PackageVersion Include="xunit.v3" Version="4.0.4" />

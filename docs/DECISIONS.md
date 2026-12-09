@@ -232,3 +232,15 @@ Rates are set in the config and recorded per run in `manifest.json`.
 - Exception: features that *are* the anomaly, e.g. a weekend date for `OFF_HOURS_POSTING`.
 
 **Consequences.** Precision and recall can be reported per type and per variant, and every false positive can be traced to a specific look-alike. Risk: the hard variants are still our own invention. The README will say so explicitly.
+
+---
+
+## ADR-0014: Own RFC 4180 CSV parser instead of CsvHelper
+
+**Context.** The plan was to use CsvHelper (MS-PL OR Apache-2.0). When it was added, version 34.1.0 turned out to be a ground-up rewrite. The `CsvConfiguration` / `GetField` API that most documentation and examples describe is gone, replaced by a new SIMD-based API with little documentation. The phase-0 licence check did not reveal this; it only showed up when the code was compiled.
+
+**Options.** (a) Learn the new CsvHelper 34 API. (b) Pin CsvHelper 33.x, the previous API. (c) Write a small RFC 4180 reader and writer ourselves.
+
+**Decision.** (c). The format we accept is deliberately narrow: comma delimiter, optional double quotes, doubled quotes as escape, LF or CRLF line endings. That takes about 100 lines plus unit tests.
+
+**Consequences.** No dependency, and every line is explainable. All type conversion was already hand-written and strict (amounts, dates, enums), because a library's lenient number parsing would accept "1250,00" as 125000. Costs: no SIMD speed (not needed at ledger sizes in the hundreds of thousands of lines), and parser edge cases are now our responsibility, so they are covered by `CsvRecordReaderTests`.
