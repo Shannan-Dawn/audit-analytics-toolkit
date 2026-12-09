@@ -253,7 +253,7 @@ Rates are set in the config and recorded per run in `manifest.json`.
 
 ---
 
-## ADR-0015: Detector contract and finding model (status: proposed)
+## ADR-0015: Detector contract and finding model
 
 **Context.** Every test must be runnable from the API, the UI, the working paper and the evaluation harness in the same way. Its output must be scoreable against the ground truth and readable by an auditor.
 
@@ -280,7 +280,7 @@ public interface IDetector
 
 ---
 
-## ADR-0016: Detector catalogue with parameters fixed before evaluation (status: proposed)
+## ADR-0016: Detector catalogue with parameters fixed before evaluation
 
 **Context.** ADR-0009 requires parameters to be fixed before the evaluation runs, and chosen for audit reasons, not to match the generator. Where a parameter happens to overlap with a generator setting, that is stated below.
 
