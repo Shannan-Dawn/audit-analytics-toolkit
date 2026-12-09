@@ -34,16 +34,21 @@ public sealed class DependencyRulesTests
     /// <summary>
     /// The compiler drops references that are never used, so the assembly check above cannot see
     /// a reference that was added but not used yet. This check reads the project file itself.
+    /// Core may only use the packages in <see cref="_allowedCorePackages"/> (ADR-0017).
     /// </summary>
     [Fact]
-    public void Core_project_file_has_no_project_or_package_references()
+    public void Core_project_file_has_no_project_references_and_only_allowed_packages()
     {
         var projectFile = Path.Combine(FindRepositoryRoot(), "src", "AuditAnalytics.Core", "AuditAnalytics.Core.csproj");
+        var project = System.Xml.Linq.XDocument.Load(projectFile);
 
-        var content = File.ReadAllText(projectFile);
-
-        content.Should().NotContain("<ProjectReference").And.NotContain("<PackageReference");
+        project.Descendants("ProjectReference").Should().BeEmpty();
+        project.Descendants("PackageReference")
+            .Select(p => (string?)p.Attribute("Include"))
+            .Should().BeSubsetOf(_allowedCorePackages);
     }
+
+    private static readonly string?[] _allowedCorePackages = ["MathNet.Numerics"];
 
     private static string FindRepositoryRoot()
     {

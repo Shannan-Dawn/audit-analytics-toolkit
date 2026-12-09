@@ -309,3 +309,15 @@ public interface IDetector
 - *Duplicates* rule B (30 days) will flag some recurring monthly invoices: expected false positives.
 
 **Consequences.** These values are now frozen for the evaluation. Changing one later requires a new ADR and a re-run of the whole evaluation, with both results reported.
+
+---
+
+## ADR-0017: MathNet.Numerics as the only package allowed in Core
+
+**Context.** The Benford detector reports a chi-square p-value, which needs the chi-square cumulative distribution function. M1's architecture test forbade any package in Core.
+
+**Options.** (a) Implement the regularised incomplete gamma function ourselves. (b) Use MathNet.Numerics (MIT, checked 2026-12-09). Its latest stable version, 5.0.0, is from April 2022; 6.0 has been in beta since 2023.
+
+**Decision.** (b), as approved in M2 planning. Numerical special functions are easy to get subtly wrong, and a widely used library is more defensible than our own version. The architecture test now allows exactly this one package, from an explicit allow-list.
+
+**Consequences.** One dependency with a stale stable release. It is only used for the chi-square p-value, which is a supporting statistic (MAD is the primary Benford conclusion), and it is checked against published 1% and 5% critical values. If MathNet becomes unusable, option (a) is a contained replacement.
