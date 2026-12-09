@@ -233,6 +233,12 @@ Rates are set in the config and recorded per run in `manifest.json`.
 
 **Consequences.** Precision and recall can be reported per type and per variant, and every false positive can be traced to a specific look-alike. Risk: the hard variants are still our own invention. The README will say so explicitly.
 
+**Amendments (M1 implementation).**
+- A third label kind, `counterpart`, marks the legitimate partner of a pair anomaly: the original of a duplicate invoice, or the first entry with a reused document number. A detector cannot know which of the two is the "copy", so flagging the counterpart is neither a true nor a false positive. Exact scoring is decided in M3.
+- The payment of a duplicate invoice carries the same label and group as the duplicate invoice, because that payment is where the loss happens.
+- `FABRICATED_AMOUNTS` applies to ordinary purchase invoices only (not journals), so accrual/reversal pairs stay consistent.
+- `ground_truth.csv` also has `series` and `document_number` columns, so a sequence gap (which has no entry) can be identified.
+
 ---
 
 ## ADR-0014: Own RFC 4180 CSV parser instead of CsvHelper

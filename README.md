@@ -9,11 +9,19 @@ A C#/.NET toolkit that runs standard journal-entry tests (Benford's law, duplica
 ## Status
 
 - [x] M0 Solution skeleton, CI, secret scanning
-- [ ] M1 Synthetic ledger generator with ground truth
+- [x] M1 Synthetic ledger generator with ground truth
 - [ ] M2 Detection library (TDD)
 - [ ] M3 Evaluation harness and results
 - [ ] M4 API, Blazor UI, working-paper export
 - [ ] M5 README, demo, review
+
+## Generate a synthetic ledger
+
+```bash
+dotnet run --project src/AuditAnalytics.Cli -- generate --seed 42 --scenario default --out artifacts/ledger-42
+```
+
+How the data is generated, and why it is not rigged in favour of the detectors: [docs/DATA_GENERATION.md](docs/DATA_GENERATION.md). A small example is committed in [data/sample/](data/sample/).
 
 ## Licence
 
