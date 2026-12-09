@@ -276,6 +276,8 @@ public interface IDetector
 
 **Evaluation contract (input for M3).** A detector is scored only on the anomaly types it targets, and only within its own population scope. A finding hits an anomaly when it contains one of the anomaly's entry ids (or its document reference, for gaps). Findings on `counterpart` entries are neither true nor false positives. Benford is scored at ledger level (ADR-0009).
 
+**Amendment (M3).** `IDetector` also exposes `bool IsInScope(JournalEntry)`, the population predicate that `Run` uses. The evaluation needs it to decide whether an anomaly is a positive for a detector, and putting the predicate in one place means the scope cannot drift between `Run` and the evaluation.
+
 **Consequences.** One shape for every consumer; detectors are trivially unit-testable (list in, result out). Memory, not disk, limits ledger size; the practical limit will be measured in M3/M4 and documented.
 
 ---
@@ -324,7 +326,7 @@ public interface IDetector
 
 ---
 
-## ADR-0018: Evaluation protocol (status: proposed)
+## ADR-0018: Evaluation protocol
 
 **Context.** ADR-0009 fixed the outline (look-alikes, disjoint seeds, mean and spread). This ADR fixes the exact scoring rules **before** any evaluation number exists, so the rules cannot be chosen to flatter the results.
 

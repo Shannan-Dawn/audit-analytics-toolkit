@@ -34,9 +34,11 @@ public sealed class RoundAmountDetector(RoundAmountOptions options) : IDetector
         },
     };
 
+    public bool IsInScope(JournalEntry entry) => IsManualPurchaseOrJournal(entry);
+
     public DetectorResult Run(IReadOnlyList<JournalEntry> ledger)
     {
-        var population = ledger.Where(IsManualPurchaseOrJournal).ToList();
+        var population = ledger.Where(IsInScope).ToList();
         var findings = population
             .Where(e => e.Amount >= options.MinimumAmount && e.Amount % options.Unit == 0)
             .Select(e =>

@@ -25,6 +25,8 @@ public sealed class DocumentSequenceDetector : IDetector
         Parameters = new Dictionary<string, string> { ["range"] = "from the lowest to the highest number seen in each series" },
     };
 
+    public bool IsInScope(JournalEntry entry) => true;
+
     public DetectorResult Run(IReadOnlyList<JournalEntry> ledger)
     {
         var findings = new List<Finding>();

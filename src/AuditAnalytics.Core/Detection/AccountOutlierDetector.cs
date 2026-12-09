@@ -42,9 +42,11 @@ public sealed class AccountOutlierDetector(AccountOutlierOptions options) : IDet
         },
     };
 
+    public bool IsInScope(JournalEntry entry) => entry.Series == DocumentSeries.PI;
+
     public DetectorResult Run(IReadOnlyList<JournalEntry> ledger)
     {
-        var population = ledger.Where(e => e.Series == DocumentSeries.PI).ToList();
+        var population = ledger.Where(IsInScope).ToList();
         var findings = new List<Finding>();
         var warnings = new List<string>();
 

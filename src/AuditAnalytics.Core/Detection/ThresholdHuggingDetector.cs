@@ -33,9 +33,11 @@ public sealed class ThresholdHuggingDetector(ThresholdHuggingOptions options) : 
         },
     };
 
+    public bool IsInScope(JournalEntry entry) => IsManualPurchaseOrJournal(entry);
+
     public DetectorResult Run(IReadOnlyList<JournalEntry> ledger)
     {
-        var population = ledger.Where(IsManualPurchaseOrJournal).ToList();
+        var population = ledger.Where(IsInScope).ToList();
         var findings = new List<Finding>();
 
         foreach (var entry in population)
