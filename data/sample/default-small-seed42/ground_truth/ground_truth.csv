@@ -1,0 +1,117 @@
+entry_id,series,document_number,anomaly_type,kind,variant,group_id,note
+JE-000005,PI,4,DUPLICATE_INVOICE,benign_lookalike,,,recurring monthly invoice with a fixed amount
+JE-000012,PI,8,DUPLICATE_INVOICE,benign_lookalike,,,recurring monthly invoice with a fixed amount
+JE-000012,PI,8,ROUND_AMOUNT,benign_lookalike,,,rent agreed as a round amount
+JE-000017,PI,10,DUPLICATE_INVOICE,benign_lookalike,,,recurring monthly invoice with a fixed amount
+JE-000063,PI,42,DUPLICATE_INVOICE,benign_lookalike,,,recurring monthly invoice with a fixed amount
+JE-000067,PI,43,DUPLICATE_INVOICE,benign_lookalike,,,recurring monthly invoice with a fixed amount
+JE-000083,PI,46,DUPLICATE_INVOICE,benign_lookalike,,,recurring monthly invoice with a fixed amount
+JE-000083,PI,46,ROUND_AMOUNT,benign_lookalike,,,rent agreed as a round amount
+JE-000110,PI,61,THRESHOLD_HUGGING,anomaly,easy,G0004,97.40 % of the 5000 limit
+JE-000127,PI,67,ACCOUNT_OUTLIER,anomaly,easy,G0008,18.4x the account median
+JE-000143,JV,12,ROUND_AMOUNT,benign_lookalike,,,month-end accrual booked as a round estimate
+JE-000146,JV,13,ROUND_AMOUNT,benign_lookalike,,,month-end accrual booked as a round estimate
+JE-000147,JV,14,ROUND_AMOUNT,benign_lookalike,,,reversal of a round accrual estimate
+JE-000148,JV,15,ROUND_AMOUNT,benign_lookalike,,,reversal of a round accrual estimate
+JE-000152,PI,80,DUPLICATE_INVOICE,benign_lookalike,,,recurring monthly invoice with a fixed amount
+JE-000166,PI,88,DUPLICATE_INVOICE,benign_lookalike,,,recurring monthly invoice with a fixed amount
+JE-000170,PI,90,DUPLICATE_INVOICE,benign_lookalike,,,recurring monthly invoice with a fixed amount
+JE-000170,PI,90,ROUND_AMOUNT,benign_lookalike,,,rent agreed as a round amount
+JE-000277,PI,135,OFF_HOURS_POSTING,anomaly,,G0019,manual entry posted on a Saturday
+JE-000280,PI,138,DUPLICATE_INVOICE,benign_lookalike,,,recurring monthly invoice with a fixed amount
+JE-000281,PI,139,DUPLICATE_INVOICE,benign_lookalike,,,recurring monthly invoice with a fixed amount
+JE-000282,PI,140,DUPLICATE_INVOICE,benign_lookalike,,,recurring monthly invoice with a fixed amount
+JE-000282,PI,140,ROUND_AMOUNT,benign_lookalike,,,rent agreed as a round amount
+JE-000285,PI,141,THRESHOLD_HUGGING,benign_lookalike,,,genuine amount just below an approval limit
+JE-000297,PI,144,ACCOUNT_OUTLIER,anomaly,hard,G0007,5.4x the account median
+JE-000319,PI,154,THRESHOLD_HUGGING,benign_lookalike,,,genuine amount just below an approval limit
+JE-000354,JV,26,ROUND_AMOUNT,benign_lookalike,,,month-end accrual booked as a round estimate
+JE-000360,JV,28,ROUND_AMOUNT,benign_lookalike,,,reversal of a round accrual estimate
+JE-000387,PI,183,DUPLICATE_INVOICE,benign_lookalike,,,recurring monthly invoice with a fixed amount
+JE-000401,PI,186,DUPLICATE_INVOICE,benign_lookalike,,,recurring monthly invoice with a fixed amount
+JE-000401,PI,186,ROUND_AMOUNT,benign_lookalike,,,rent agreed as a round amount
+JE-000407,PI,190,DUPLICATE_INVOICE,benign_lookalike,,,recurring monthly invoice with a fixed amount
+JE-000412,PI,193,SPLIT_PURCHASE,anomaly,easy,G0005,3 parts totalling 11645.91 against the 5000 limit
+JE-000413,PI,194,SPLIT_PURCHASE,anomaly,easy,G0005,3 parts totalling 11645.91 against the 5000 limit
+JE-000420,PI,198,SPLIT_PURCHASE,anomaly,easy,G0005,3 parts totalling 11645.91 against the 5000 limit
+JE-000422,PI,200,THRESHOLD_HUGGING,benign_lookalike,,,genuine amount just below an approval limit
+JE-000507,PI,227,DUPLICATE_INVOICE,benign_lookalike,,,recurring monthly invoice with a fixed amount
+JE-000509,PI,228,DUPLICATE_INVOICE,benign_lookalike,,,recurring monthly invoice with a fixed amount
+JE-000509,PI,228,ROUND_AMOUNT,benign_lookalike,,,rent agreed as a round amount
+JE-000523,PI,231,DUPLICATE_INVOICE,counterpart,easy,G0011,original of duplicated invoice F002222
+JE-000531,SI,75,OFF_HOURS_POSTING,benign_lookalike,,,automated Friday sales batch ran on Saturday
+JE-000534,PI,236,DUPLICATE_INVOICE,benign_lookalike,,,recurring monthly invoice with a fixed amount
+JE-000536,PI,237,DUPLICATE_INVOICE,anomaly,easy,G0011,duplicate of invoice F002222
+JE-000559,PI,247,ACCOUNT_OUTLIER,benign_lookalike,,,legitimate one-off large purchase
+JE-000606,PI,268,OFF_HOURS_POSTING,anomaly,,G0018,manual entry posted on a Saturday
+JE-000616,PI,272,DUPLICATE_INVOICE,benign_lookalike,,,recurring monthly invoice with a fixed amount
+JE-000620,PI,276,DUPLICATE_INVOICE,benign_lookalike,,,recurring monthly invoice with a fixed amount
+JE-000620,PI,276,ROUND_AMOUNT,benign_lookalike,,,rent agreed as a round amount
+JE-000639,PI,280,DUPLICATE_INVOICE,benign_lookalike,,,recurring monthly invoice with a fixed amount
+JE-000646,PI,286,ACCOUNT_OUTLIER,benign_lookalike,,,legitimate one-off large purchase
+JE-000719,PI,316,ACCOUNT_OUTLIER,anomaly,hard,G0009,5.2x the account median
+JE-000726,JV,47,ROUND_AMOUNT,benign_lookalike,,,month-end accrual booked as a round estimate
+JE-000734,JV,49,ROUND_AMOUNT,anomaly,hard,G0015,multiple of 100
+JE-000742,JV,52,ROUND_AMOUNT,benign_lookalike,,,reversal of a round accrual estimate
+JE-000747,PI,323,OFF_HOURS_POSTING,anomaly,,G0020,manual entry posted on a Saturday
+JE-000749,PI,325,DUPLICATE_INVOICE,benign_lookalike,,,recurring monthly invoice with a fixed amount
+JE-000749,PI,325,ROUND_AMOUNT,benign_lookalike,,,rent agreed as a round amount
+JE-000751,PI,327,DUPLICATE_INVOICE,benign_lookalike,,,recurring monthly invoice with a fixed amount
+JE-000754,PP,262,DUPLICATE_INVOICE,anomaly,easy,G0011,payment of: duplicate of invoice F002222
+JE-000760,PP,267,DUPLICATE_INVOICE,counterpart,easy,G0011,payment of: original of duplicated invoice F002222
+JE-000764,PI,331,DUPLICATE_INVOICE,benign_lookalike,,,recurring monthly invoice with a fixed amount
+JE-000765,PI,332,SPLIT_PURCHASE,anomaly,hard,G0006,3 parts totalling 11739.14 against the 5000 limit
+JE-000776,PI,340,SPLIT_PURCHASE,anomaly,hard,G0006,3 parts totalling 11739.14 against the 5000 limit
+JE-000792,SI,104,SEQUENCE_DUPLICATE,counterpart,,G0022,first use of a reused document number
+JE-000794,JV,57,ROUND_AMOUNT,anomaly,easy,G0017,multiple of 1000
+JE-000796,SI,104,SEQUENCE_DUPLICATE,anomaly,,G0022,document number reused
+JE-000814,PI,344,SPLIT_PURCHASE,anomaly,hard,G0006,3 parts totalling 11739.14 against the 5000 limit
+JE-000817,PI,346,THRESHOLD_HUGGING,anomaly,hard,G0002,94.27 % of the 5000 limit
+JE-000818,PI,347,ACCOUNT_OUTLIER,benign_lookalike,,,legitimate one-off large purchase
+JE-000849,JV,59,ROUND_AMOUNT,benign_lookalike,,,month-end accrual booked as a round estimate
+JE-000853,SI,108,OFF_HOURS_POSTING,benign_lookalike,,,automated Friday sales batch ran on Saturday
+JE-000854,PI,362,DUPLICATE_INVOICE,benign_lookalike,,,recurring monthly invoice with a fixed amount
+JE-000854,PI,362,ROUND_AMOUNT,benign_lookalike,,,rent agreed as a round amount
+JE-000856,JV,62,ROUND_AMOUNT,benign_lookalike,,,reversal of a round accrual estimate
+JE-000872,PI,367,THRESHOLD_HUGGING,benign_lookalike,,,genuine amount just below an approval limit
+JE-000873,PI,368,DUPLICATE_INVOICE,benign_lookalike,,,recurring monthly invoice with a fixed amount
+JE-000874,PI,369,DUPLICATE_INVOICE,benign_lookalike,,,recurring monthly invoice with a fixed amount
+JE-000884,PI,374,THRESHOLD_HUGGING,benign_lookalike,,,genuine amount just below an approval limit
+JE-000906,PI,385,THRESHOLD_HUGGING,anomaly,easy,G0001,96.01 % of the 25000 limit
+JE-000962,JV,67,THRESHOLD_HUGGING,benign_lookalike,,,genuine amount just below an approval limit
+JE-000964,JV,68,THRESHOLD_HUGGING,benign_lookalike,,,genuine amount just below an approval limit
+JE-000965,JV,69,ROUND_AMOUNT,anomaly,hard,G0016,multiple of 100
+JE-000979,PI,414,DUPLICATE_INVOICE,benign_lookalike,,,recurring monthly invoice with a fixed amount
+JE-000979,PI,414,ROUND_AMOUNT,benign_lookalike,,,rent agreed as a round amount
+JE-000981,PI,416,DUPLICATE_INVOICE,benign_lookalike,,,recurring monthly invoice with a fixed amount
+JE-000985,PI,419,DUPLICATE_INVOICE,benign_lookalike,,,recurring monthly invoice with a fixed amount
+JE-000990,PI,424,DUPLICATE_INVOICE,anomaly,hard,G0012,duplicate of invoice 3519
+JE-001033,PI,439,DUPLICATE_INVOICE,counterpart,hard,G0012,original of duplicated invoice 3519
+JE-001076,JV,73,ROUND_AMOUNT,benign_lookalike,,,month-end accrual booked as a round estimate
+JE-001077,JV,74,THRESHOLD_HUGGING,benign_lookalike,,,genuine amount just below an approval limit
+JE-001080,JV,75,THRESHOLD_HUGGING,benign_lookalike,,,genuine amount just below an approval limit
+JE-001081,JV,76,ROUND_AMOUNT,benign_lookalike,,,reversal of a round accrual estimate
+JE-001085,PI,459,DUPLICATE_INVOICE,benign_lookalike,,,recurring monthly invoice with a fixed amount
+JE-001085,PI,459,ROUND_AMOUNT,benign_lookalike,,,rent agreed as a round amount
+JE-001090,PP,404,DUPLICATE_INVOICE,anomaly,hard,G0012,payment of: duplicate of invoice 3519
+JE-001108,PI,468,DUPLICATE_INVOICE,benign_lookalike,,,recurring monthly invoice with a fixed amount
+JE-001111,PI,470,DUPLICATE_INVOICE,benign_lookalike,,,recurring monthly invoice with a fixed amount
+JE-001138,PI,479,DUPLICATE_INVOICE,counterpart,easy,G0010,original of duplicated invoice F005693
+JE-001142,PP,430,DUPLICATE_INVOICE,counterpart,hard,G0012,payment of: original of duplicated invoice 3519
+JE-001147,PI,480,THRESHOLD_HUGGING,benign_lookalike,,,genuine amount just below an approval limit
+JE-001157,PI,488,DUPLICATE_INVOICE,anomaly,easy,G0010,duplicate of invoice F005693
+JE-001160,PI,490,DUPLICATE_INVOICE,counterpart,hard,G0014,original of duplicated invoice 2025/8428
+JE-001160,PI,490,THRESHOLD_HUGGING,benign_lookalike,,,genuine amount just below an approval limit
+JE-001175,JV,80,ROUND_AMOUNT,benign_lookalike,,,month-end accrual booked as a round estimate
+JE-001181,JV,83,ROUND_AMOUNT,benign_lookalike,,,reversal of a round accrual estimate
+JE-001183,PI,496,THRESHOLD_HUGGING,anomaly,hard,G0003,91.52 % of the 5000 limit
+JE-001186,PI,499,DUPLICATE_INVOICE,benign_lookalike,,,recurring monthly invoice with a fixed amount
+JE-001198,PI,501,DUPLICATE_INVOICE,benign_lookalike,,,recurring monthly invoice with a fixed amount
+JE-001200,PI,503,DUPLICATE_INVOICE,counterpart,hard,G0013,original of duplicated invoice F002273
+JE-001201,PI,504,DUPLICATE_INVOICE,benign_lookalike,,,recurring monthly invoice with a fixed amount
+JE-001201,PI,504,ROUND_AMOUNT,benign_lookalike,,,rent agreed as a round amount
+JE-001202,PI,505,DUPLICATE_INVOICE,anomaly,hard,G0014,duplicate of invoice 2025/8428
+JE-001208,PI,509,DUPLICATE_INVOICE,anomaly,hard,G0013,duplicate of invoice F002273
+JE-001267,PI,538,THRESHOLD_HUGGING,benign_lookalike,,,genuine amount just below an approval limit
+JE-001284,PP,482,DUPLICATE_INVOICE,counterpart,hard,G0014,payment of: original of duplicated invoice 2025/8428
+,SI,65,SEQUENCE_GAP,anomaly,,G0021,document number skipped
