@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="../../src/AuditAnalytics.Csv/AuditAnalytics.Csv.csproj" />
+  </ItemGroup>
+
+</Project>

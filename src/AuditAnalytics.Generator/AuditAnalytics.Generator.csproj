@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <Description>Seeded synthetic general-ledger generator with labelled anomaly injection. Owns the ground truth; Core must never reference this project.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../AuditAnalytics.Core/AuditAnalytics.Core.csproj" />
+    <ProjectReference Include="../AuditAnalytics.Csv/AuditAnalytics.Csv.csproj" />
+  </ItemGroup>
+
+</Project>

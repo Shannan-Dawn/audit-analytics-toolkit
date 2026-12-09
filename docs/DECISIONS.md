@@ -126,7 +126,7 @@ Secondary sources: R `benford.analysis` 0.1.5 (`MAD.conformity()`), Python `benf
 
 ---
 
-## ADR-0011: Ledger data model and file format (status: proposed)
+## ADR-0011: Ledger data model and file format
 
 **Context.** Every detector, the generator, the API and the UI share one input format. Journal-entry testing works on double-entry data: an entry (document) has two or more lines whose debits equal credits.
 
@@ -159,7 +159,7 @@ Secondary sources: R `benford.analysis` 0.1.5 (`MAD.conformity()`), Python `benf
 
 ---
 
-## ADR-0012: Generator design (status: proposed)
+## ADR-0012: Generator design
 
 **Context.** The evaluation is only credible if the synthetic ledger is not built to make the detectors look good. Every modelling choice is fixed here **before** any detector exists, and is not tuned afterwards to improve results.
 
@@ -202,7 +202,7 @@ Rates are set in the config and recorded per run in `manifest.json`.
 
 ---
 
-## ADR-0013: Anomaly catalogue and ground truth (status: proposed)
+## ADR-0013: Anomaly catalogue and ground truth
 
 **Injected anomaly types** (the default scenario uses an overall rate of ±1% of entries):
 

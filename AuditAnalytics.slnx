@@ -1,9 +1,13 @@
 <Solution>
   <Folder Name="/src/">
     <Project Path="src/AuditAnalytics.Core/AuditAnalytics.Core.csproj" />
+    <Project Path="src/AuditAnalytics.Csv/AuditAnalytics.Csv.csproj" />
+    <Project Path="src/AuditAnalytics.Generator/AuditAnalytics.Generator.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/AuditAnalytics.Architecture.Tests/AuditAnalytics.Architecture.Tests.csproj" />
     <Project Path="tests/AuditAnalytics.Core.Tests/AuditAnalytics.Core.Tests.csproj" />
+    <Project Path="tests/AuditAnalytics.Csv.Tests/AuditAnalytics.Csv.Tests.csproj" />
+    <Project Path="tests/AuditAnalytics.Generator.Tests/AuditAnalytics.Generator.Tests.csproj" />
   </Folder>
 </Solution>
