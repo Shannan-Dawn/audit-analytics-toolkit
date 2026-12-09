@@ -1,5 +1,6 @@
 <Solution>
   <Folder Name="/src/">
+    <Project Path="src/AuditAnalytics.Cli/AuditAnalytics.Cli.csproj" />
     <Project Path="src/AuditAnalytics.Core/AuditAnalytics.Core.csproj" />
     <Project Path="src/AuditAnalytics.Csv/AuditAnalytics.Csv.csproj" />
     <Project Path="src/AuditAnalytics.Generator/AuditAnalytics.Generator.csproj" />
