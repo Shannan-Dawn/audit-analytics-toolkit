@@ -1,0 +1,27 @@
+# Build output
+bin/
+obj/
+*.user
+*.suo
+.vs/
+.vscode/
+.idea/
+TestResults/
+coverage*/
+*.trx
+
+# OS
+.DS_Store
+
+# Secrets: never commit. Use .env.example as the template.
+.env
+.env.*
+!.env.example
+
+# Data: only small samples under data/sample are tracked.
+data/*
+!data/sample/
+!data/sample/**
+
+# Generated evaluation runs (the published summary lives in results/)
+artifacts/

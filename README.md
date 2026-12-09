@@ -1,0 +1,20 @@
+# Audit Analytics Toolkit
+
+> Work in progress. This README is a placeholder; the full version (results, architecture, data sources, quickstart) is written in the final phase, using only numbers produced by code in this repository.
+
+A C#/.NET toolkit that runs standard journal-entry tests (Benford's law, duplicates, threshold-hugging, round amounts, weekend/holiday postings, sequence gaps, outliers) on general-ledger data, measures their precision and recall on a synthetic ledger with labelled injected anomalies, and writes audit-style working papers.
+
+**Not financial or audit advice.** Findings are leads for follow-up, not conclusions of error or fraud.
+
+## Status
+
+- [ ] M0 Solution skeleton, CI, secret scanning
+- [ ] M1 Synthetic ledger generator with ground truth
+- [ ] M2 Detection library (TDD)
+- [ ] M3 Evaluation harness and results
+- [ ] M4 API, Blazor UI, working-paper export
+- [ ] M5 README, demo, review
+
+## Licence
+
+MIT, see [LICENSE](LICENSE).
