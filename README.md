@@ -11,7 +11,7 @@ A C#/.NET toolkit that runs standard journal-entry tests (Benford's law, duplica
 - [x] M0 Solution skeleton, CI, secret scanning
 - [x] M1 Synthetic ledger generator with ground truth
 - [x] M2 Detection library (TDD)
-- [ ] M3 Evaluation harness and results
+- [x] M3 Evaluation harness and results
 - [ ] M4 API, Blazor UI, working-paper export
 - [ ] M5 README, demo, review
 
@@ -26,6 +26,14 @@ Run all eight detectors on a ledger (never reads ground truth):
 ```bash
 dotnet run --project src/AuditAnalytics.Cli -- analyze --ledger data/sample/default-small-seed42/ledger.csv
 ```
+
+Reproduce every evaluation number (30 ledgers per scenario; runs in seconds):
+
+```bash
+dotnet run --project src/AuditAnalytics.Cli -c Release -- evaluate --out results
+```
+
+Results: [results/evaluation.md](results/evaluation.md). CI fails if the committed results differ from a fresh run.
 
 How the data is generated, and why it is not rigged in favour of the detectors: [docs/DATA_GENERATION.md](docs/DATA_GENERATION.md). A small example is committed in [data/sample/](data/sample/).
 
