@@ -1,18 +1,29 @@
 using System.Globalization;
+using AuditAnalytics.Core.Detection;
+using AuditAnalytics.Core.Ledger;
+using AuditAnalytics.Csv;
 using AuditAnalytics.Generator;
 
 const string Usage = """
     Usage:
       audit-analytics generate --seed <n> --out <directory> [--scenario clean|default|hard] [--size full|small] [--fabricated-share <0..1>]
 
-    Writes ledger.csv, ground_truth/ground_truth.csv and manifest.json to <directory>.
+      audit-analytics analyze --ledger <ledger.csv>
+
+    generate writes ledger.csv, ground_truth/ground_truth.csv and manifest.json to <directory>.
+    analyze runs every detector on a ledger and prints a summary (it never reads ground truth).
     """;
 
 try
 {
-    return args is ["generate", .. var rest] ? await GenerateAsync(ParseOptions(rest)) : Fail("Unknown or missing command.");
+    return args switch
+    {
+        ["generate", .. var rest] => await GenerateAsync(ParseOptions(rest)),
+        ["analyze", .. var rest] => await AnalyzeAsync(ParseOptions(rest)),
+        _ => Fail("Unknown or missing command."),
+    };
 }
-catch (Exception ex) when (ex is ArgumentException or FormatException or OverflowException)
+catch (Exception ex) when (ex is ArgumentException or FormatException or OverflowException or LedgerFormatException or FileNotFoundException)
 {
     return Fail(ex.Message);
 }
@@ -46,6 +57,42 @@ static async Task<int> GenerateAsync(Dictionary<string, string> options)
 
     Console.WriteLine(string.Create(CultureInfo.InvariantCulture,
         $"Wrote {ledger.Entries.Count} entries and {ledger.GroundTruth.Count} labels (scenario '{config.Scenario}', seed {seed}) to {Path.GetFullPath(output)}"));
+    return 0;
+}
+
+static async Task<int> AnalyzeAsync(Dictionary<string, string> options)
+{
+    var path = Required(options, "--ledger");
+    var unknown = options.Keys.Except(["--ledger"]).ToArray();
+    if (unknown.Length > 0)
+    {
+        throw new ArgumentException($"Unknown option(s): {string.Join(", ", unknown)}");
+    }
+
+    var ledger = new List<JournalEntry>();
+    using (var reader = new StreamReader(path))
+    {
+        await foreach (var entry in LedgerCsvReader.ReadAsync(reader, CancellationToken.None))
+        {
+            ledger.Add(entry);
+        }
+    }
+
+    Console.WriteLine(string.Create(CultureInfo.InvariantCulture, $"{ledger.Count} entries read from {path}"));
+    Console.WriteLine();
+    Console.WriteLine($"{"Detector",-20} {"Population",10} {"Findings",9}  Warnings");
+    foreach (var detector in DetectorCatalog.Create(DetectorOptions.Default))
+    {
+        var result = detector.Run(ledger);
+        Console.WriteLine(string.Create(CultureInfo.InvariantCulture,
+            $"{result.DetectorId,-20} {result.PopulationCount,10} {result.Findings.Count,9}  {result.Warnings.Count}"));
+        if (result is BenfordResult benford)
+        {
+            Console.WriteLine(string.Create(CultureInfo.InvariantCulture,
+                $"{"",-20} first digit MAD {benford.FirstDigit.Mad:0.0000} ({benford.FirstDigit.Conformity}), first two digits MAD {benford.FirstTwoDigits.Mad:0.0000} ({benford.FirstTwoDigits.Conformity}), {benford.Spikes.Count} spikes"));
+        }
+    }
+
     return 0;
 }
 

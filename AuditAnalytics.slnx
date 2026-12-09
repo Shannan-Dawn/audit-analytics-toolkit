@@ -10,5 +10,6 @@
     <Project Path="tests/AuditAnalytics.Core.Tests/AuditAnalytics.Core.Tests.csproj" />
     <Project Path="tests/AuditAnalytics.Csv.Tests/AuditAnalytics.Csv.Tests.csproj" />
     <Project Path="tests/AuditAnalytics.Generator.Tests/AuditAnalytics.Generator.Tests.csproj" />
+    <Project Path="tests/AuditAnalytics.IntegrationTests/AuditAnalytics.IntegrationTests.csproj" />
   </Folder>
 </Solution>

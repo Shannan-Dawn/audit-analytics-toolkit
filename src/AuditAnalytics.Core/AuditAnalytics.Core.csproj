@@ -4,4 +4,9 @@
     <Description>Domain library: ledger model and audit analytics tests. No dependency on web, file formats or the synthetic data generator.</Description>
   </PropertyGroup>
 
+  <ItemGroup>
+    <!-- Only allowed package: see DependencyRulesTests and ADR-0017. -->
+    <PackageReference Include="MathNet.Numerics" />
+  </ItemGroup>
+
 </Project>
