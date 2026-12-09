@@ -123,3 +123,110 @@ Secondary sources: R `benford.analysis` 0.1.5 (`MAD.conformity()`), Python `benf
 **Decision.** Use the first-digit and first-two-digit thresholds above, labelled "secondary source, to be confirmed". Do not implement the second-digit test until the primary source is checked.
 
 **Consequences.** TODO: confirm the table and boundary handling (is a value exactly on a cutoff in the lower or higher band?) against the book.
+
+---
+
+## ADR-0011: Ledger data model and file format (status: proposed)
+
+**Context.** Every detector, the generator, the API and the UI share one input format. Journal-entry testing works on double-entry data: an entry (document) has two or more lines whose debits equal credits.
+
+**Options.** (a) A flat "transactions" table with one signed amount per row. (b) Double-entry: one CSV row per journal line, with the entry's header fields repeated on each line, as most ERP general-ledger exports do.
+
+**Decision.** (b). The unit of analysis and evaluation is the **entry** (`entry_id`); the lines carry accounts and amounts.
+
+| Column | Type | Required | Notes |
+|---|---|---|---|
+| `entry_id` | string | yes | `{series}-{year}-{number:000000}`, e.g. `PI-2025-000412` |
+| `series` | enum | yes | `PI` purchase invoice, `PP` payment, `SI` sales invoice, `PR` payroll, `DP` depreciation, `JV` manual journal |
+| `document_number` | int | yes | Sequential per series and fiscal year; input for the sequence test |
+| `line_number` | int | yes | 1..n within the entry |
+| `posting_date` | date | yes | When the entry was booked; input for the weekend/holiday test |
+| `document_date` | date | yes | Invoice or event date |
+| `account` | string | yes | 6-digit code, simplified from the public Belgian minimum chart of accounts |
+| `debit` / `credit` | decimal | yes | Exactly one is > 0 on each line; both ≥ 0 |
+| `vendor_id` | string | no | Purchase invoices and payments only |
+| `invoice_number` | string | no | Vendor's own reference; input for the duplicate test |
+| `description` | string | yes | Free text |
+| `created_by` | string | yes | Synthetic user id (e.g. `U03`) or `BATCH` |
+| `approved_by` | string | no | Empty when no approval was required |
+| `source` | enum | yes | `manual` or `automated` |
+
+**File format.** UTF-8, comma delimiter, RFC 4180 quoting, `.` decimal separator, two decimals, ISO 8601 dates (`yyyy-MM-dd`). One currency (EUR), so no currency column. A file that breaks any of these rules is rejected with the row number and reason; it is never "best-effort" parsed.
+
+**Validations on load.** Required fields present; each entry balances (Σ debit = Σ credit); exactly one of debit/credit > 0 per line; dates parse; header fields identical across an entry's lines.
+
+**Consequences.** Realistic and familiar to auditors. The balance check is itself a first data-integrity procedure. Costs more than a flat table: amounts per entry are derived (the entry amount is its total debit).
+
+---
+
+## ADR-0012: Generator design (status: proposed)
+
+**Context.** The evaluation is only credible if the synthetic ledger is not built to make the detectors look good. Every modelling choice is fixed here **before** any detector exists, and is not tuned afterwards to improve results.
+
+**Business processes generated (one fiscal year, one entity):**
+
+| Process | Entries | Lines | Source |
+|---|---|---|---|
+| Purchase invoices | `PI` | Dr expense (60/61) / Cr 440000 payables | manual, by AP clerks |
+| Payments | `PP` | Dr 440000 / Cr 550000 bank, *n* days after the invoice per the vendor's payment terms | automated payment run |
+| Sales invoices | `SI` | Dr 400000 receivables / Cr 700000 revenue | automated interface |
+| Payroll | `PR` | Dr 620000 / Cr 455000, monthly | automated |
+| Depreciation | `DP` | Dr 630000 / Cr 240900, last working day of the month | automated |
+| Manual journals | `JV` | accruals and reclassifications | manual, by accountants |
+
+**Amounts.** Each vendor gets a spend category with its own log-normal distribution (category-level μ and σ fixed in the config). The mixture of categories spans several orders of magnitude. This is a deliberate assumption, because real transactional amounts often look like this. It means a clean ledger is *expected* to be roughly Benford-conforming. That assumption, and therefore Benford's false-positive rate on clean ledgers, is a property of the generator, and it will be reported as such.
+
+**Vendors.** Purchase volume per vendor follows a Pareto-like (80/20) distribution. Names are composed from a fixed in-code list of fictional words; no real company names.
+
+**Calendar.** Manual postings fall on Belgian working days (ADR-0007). Posting date is the document date plus a small random lag.
+
+**Approval limits (assumption, configurable).** Second approver from €5,000; CFO from €25,000. These values are illustrative and do not come from any company.
+
+**Benign look-alikes (negatives that resemble anomalies).** They exist so false positives can be measured.
+
+| Look-alike | Resembles |
+|---|---|
+| Monthly rent and subscription invoices: same vendor and amount every month | duplicates, round amounts |
+| Automated sales-interface batches that sometimes run on Saturdays | weekend postings |
+| Genuine purchases whose natural amount falls just below a limit | threshold-hugging |
+| Round accrual estimates at month-end | round amounts |
+| Legitimately large one-off purchases (e.g. equipment) | account outliers |
+
+Rates are set in the config and recorded per run in `manifest.json`.
+
+**Randomness.** Microsoft documents that `System.Random` with a seed is not guaranteed to give the same sequence across .NET versions. The generator therefore uses its own small PRNG (xoshiro256\*\*, seeded via SplitMix64), checked against test vectors from the reference C implementation. Bogus is not used: its seeded output depends on its version and locale data.
+
+**Scale (default config).** ±12,000 entries / ±25,000 lines per year. Smaller and larger configs are available for tests and the demo.
+
+**Consequences.** Reproducible bit-for-bit from (seed, config, generator version). The model is simplified: no VAT, no customer receipts, no foreign currency, no intercompany (see LIMITATIONS.md).
+
+---
+
+## ADR-0013: Anomaly catalogue and ground truth (status: proposed)
+
+**Injected anomaly types** (the default scenario uses an overall rate of ±1% of entries):
+
+| Code | Injection | Easy variant | Hard variant |
+|---|---|---|---|
+| `DUPLICATE_INVOICE` | Copy of an existing purchase invoice | Same vendor, invoice number and amount | Invoice number altered (`INV-1234` → `INV1234A`), date ±1–14 days, amount ±€0.01–1 |
+| `THRESHOLD_HUGGING` | Amount set just below an approval limit | 95–99.99% of the limit | 90–95% of the limit |
+| `SPLIT_PURCHASE` | One purchase above a limit split into 2–3 invoices, each below it | Same day | Spread over up to 7 days |
+| `ROUND_AMOUNT` | Manual journal with a round amount | Multiple of 1,000 | Multiple of 100 |
+| `OFF_HOURS_POSTING` | Manual entry posted on a weekend or Belgian public holiday | (one variant) | |
+| `SEQUENCE_GAP` | A document number in a series is removed | (one variant) | |
+| `SEQUENCE_DUPLICATE` | A document number is reused | (one variant) | |
+| `ACCOUNT_OUTLIER` | Amount far outside the account's usual range | ×20 the account median | ×5 |
+| `FABRICATED_AMOUNTS` | Ledger-level Benford scenario: a share of amounts replaced by "human-invented" numbers | Benford scenarios only | |
+
+**Ground-truth files.** Written to a separate folder and never read by any detector (ADR-0009):
+
+- `ground_truth.csv` with columns `entry_id`, `anomaly_type`, `kind` (`anomaly` or `benign_lookalike`), `variant` (`easy`/`hard`), `group_id` (links the parts of a split or a duplicate pair), `note`.
+- For `SEQUENCE_GAP` the `entry_id` is the *missing* document's id.
+- Benign look-alikes are listed too. They count as negatives in every metric, but the listing explains *why* a detector produced a false positive.
+- `manifest.json`: seed, generator version, config hash, counts per type.
+
+**Leakage checks (tests in M1).**
+- An injected entry must not be recognisable by side features: its description, user, document-number position, vendor or posting time must follow the same distribution as clean entries.
+- Exception: features that *are* the anomaly, e.g. a weekend date for `OFF_HOURS_POSTING`.
+
+**Consequences.** Precision and recall can be reported per type and per variant, and every false positive can be traced to a specific look-alike. Risk: the hard variants are still our own invention. The README will say so explicitly.
