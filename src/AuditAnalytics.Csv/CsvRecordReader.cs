@@ -7,7 +7,7 @@ namespace AuditAnalytics.Csv;
 /// doubled quotes as escape, CRLF or LF line endings, newlines allowed inside quoted
 /// fields. Malformed quoting is an error, never silently repaired (ADR-0014).
 /// </summary>
-internal sealed class CsvRecordReader(TextReader input)
+public sealed class CsvRecordReader(TextReader input)
 {
     private const char Delimiter = ',';
     private const char Quote = '"';

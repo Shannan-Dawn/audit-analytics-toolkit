@@ -1,7 +1,7 @@
 namespace AuditAnalytics.Csv;
 
 /// <summary>Writes RFC 4180 records with LF line endings, quoting a field only when needed.</summary>
-internal sealed class CsvRecordWriter(TextWriter output)
+public sealed class CsvRecordWriter(TextWriter output)
 {
     public async ValueTask WriteRecordAsync(IReadOnlyList<string> fields, CancellationToken cancellationToken)
     {
