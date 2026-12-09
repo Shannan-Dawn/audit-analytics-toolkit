@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/AuditAnalytics.Core/AuditAnalytics.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/AuditAnalytics.Architecture.Tests/AuditAnalytics.Architecture.Tests.csproj" />
+    <Project Path="tests/AuditAnalytics.Core.Tests/AuditAnalytics.Core.Tests.csproj" />
+  </Folder>
+</Solution>

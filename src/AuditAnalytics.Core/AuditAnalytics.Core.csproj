@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <Description>Domain library: ledger model and audit analytics tests. No dependency on web, file formats or the synthetic data generator.</Description>
+  </PropertyGroup>
+
+</Project>
