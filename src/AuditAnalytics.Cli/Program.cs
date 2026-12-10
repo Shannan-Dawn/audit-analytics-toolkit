@@ -1,8 +1,12 @@
 using System.Globalization;
 using AuditAnalytics.Core.Detection;
+using AuditAnalytics.Core.Ledger;
+using AuditAnalytics.Core.Sampling;
 using AuditAnalytics.Csv;
+using AuditAnalytics.Edgar;
 using AuditAnalytics.Evaluation;
 using AuditAnalytics.Generator;
+using AuditAnalytics.Generator.Randomness;
 using AuditAnalytics.Reporting;
 
 const string Usage = """
@@ -11,9 +15,13 @@ const string Usage = """
 
       audit-analytics analyze --ledger <ledger.csv> [--working-paper <out.xlsx|out.md>] [--prepared-by <name>]
       audit-analytics evaluate --out <directory>
+      audit-analytics edgar-benford --out <directory>
+      audit-analytics sample --ledger <ledger.csv> --tolerable <amount> [--confidence 0.95] [--series PI] [--seed <n>] [--out <selection.csv>]
 
     generate writes ledger.csv, ground_truth/ground_truth.csv and manifest.json to <directory>.
     analyze runs every detector on a ledger and prints a summary (it never reads ground truth); optionally writes a working paper.
+    sample plans a monetary-unit sample (zero expected misstatement) of one document series and selects it systematically from a seeded random start.
+    edgar-benford downloads five SEC EDGAR XBRL frames (cached in data/edgar/) and writes edgar_benford.md; needs SEC_USER_AGENT in .env.
     evaluate runs the frozen evaluation protocol (ADR-0018) and writes evaluation.md, evaluation.json and per_ledger.csv.
     """;
 
@@ -24,10 +32,12 @@ try
         ["generate", .. var rest] => await GenerateAsync(ParseOptions(rest)),
         ["analyze", .. var rest] => await AnalyzeAsync(ParseOptions(rest)),
         ["evaluate", .. var rest] => await EvaluateAsync(ParseOptions(rest)),
+        ["sample", .. var rest] => await SampleAsync(ParseOptions(rest)),
+        ["edgar-benford", .. var rest] => await EdgarBenfordAsync(ParseOptions(rest)),
         _ => Fail("Unknown or missing command."),
     };
 }
-catch (Exception ex) when (ex is ArgumentException or FormatException or OverflowException or LedgerFormatException or FileNotFoundException)
+catch (Exception ex) when (ex is HttpRequestException or ArgumentException or FormatException or OverflowException or LedgerFormatException or FileNotFoundException)
 {
     return Fail(ex.Message);
 }
@@ -144,6 +154,91 @@ static async Task<int> EvaluateAsync(Dictionary<string, string> options)
     await EvaluationReportWriter.WriteAsync(run, summary, output, CancellationToken.None);
 
     Console.WriteLine($"Wrote evaluation.md, evaluation.json and per_ledger.csv to {Path.GetFullPath(output)}");
+    return 0;
+}
+
+static async Task<int> SampleAsync(Dictionary<string, string> options)
+{
+    var path = Required(options, "--ledger");
+    var tolerable = decimal.Parse(Required(options, "--tolerable"), NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture);
+    var confidence = double.Parse(options.GetValueOrDefault("--confidence", "0.95"), NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture);
+    var series = Enum.Parse<DocumentSeries>(options.GetValueOrDefault("--series", "PI"), ignoreCase: false);
+    var seed = ulong.Parse(options.GetValueOrDefault("--seed", "1"), NumberStyles.None, CultureInfo.InvariantCulture);
+    var unknown = options.Keys.Except(["--ledger", "--tolerable", "--confidence", "--series", "--seed", "--out"]).ToArray();
+    if (unknown.Length > 0)
+    {
+        throw new ArgumentException($"Unknown option(s): {string.Join(", ", unknown)}");
+    }
+
+    var items = new List<MusItem>();
+    using (var reader = new StreamReader(path))
+    {
+        await foreach (var entry in LedgerCsvReader.ReadAsync(reader, CancellationToken.None))
+        {
+            if (entry.Series == series)
+            {
+                items.Add(new MusItem(entry.EntryId, entry.Amount));
+            }
+        }
+    }
+
+    var population = items.Where(i => i.BookValue > 0m).Sum(i => i.BookValue);
+    var plan = MonetaryUnitSampling.Plan(population, tolerable, confidence);
+
+    // The random start is printed so the selection can be documented and re-performed.
+    var start = Math.Round((decimal)new Xoshiro256StarStar(seed).NextDouble() * plan.Interval, 2, MidpointRounding.ToZero);
+    var selection = MonetaryUnitSampling.Select(items, plan, start);
+
+    Console.WriteLine(string.Create(CultureInfo.InvariantCulture,
+        $"Population: {items.Count} {series} entries, book value {DetectionHelpers.Money(population)}"));
+    Console.WriteLine(string.Create(CultureInfo.InvariantCulture,
+        $"Tolerable misstatement {DetectionHelpers.Money(tolerable)}, confidence {confidence:0.##%}, reliability factor {plan.ReliabilityFactor:0.0000} (zero expected misstatement)"));
+    Console.WriteLine(string.Create(CultureInfo.InvariantCulture,
+        $"Sample size {plan.SampleSize}, interval {DetectionHelpers.Money(plan.Interval)}, random start {DetectionHelpers.Money(start)} (seed {seed})"));
+    Console.WriteLine(string.Create(CultureInfo.InvariantCulture,
+        $"Selected {selection.Count} entries for {selection.Sum(s => s.Hits)} selection points; {selection.Count(s => s.IsKeyItem)} key item(s) of at least the interval cover several points"));
+
+    if (options.TryGetValue("--out", out var output))
+    {
+        await using var writer = new StreamWriter(output);
+        await writer.WriteAsync("entry_id,book_value,hits,key_item\n");
+        foreach (var s in selection)
+        {
+            await writer.WriteAsync(string.Create(CultureInfo.InvariantCulture,
+                $"{CsvRecordWriter.Escape(s.Item.Id)},{s.Item.BookValue:0.00},{s.Hits},{(s.IsKeyItem ? "yes" : "no")}\n"));
+        }
+
+        Console.WriteLine($"Wrote the selection to {Path.GetFullPath(output)}");
+    }
+
+    return 0;
+}
+
+static async Task<int> EdgarBenfordAsync(Dictionary<string, string> options)
+{
+    var output = Required(options, "--out");
+    var unknown = options.Keys.Except(["--out"]).ToArray();
+    if (unknown.Length > 0)
+    {
+        throw new ArgumentException($"Unknown option(s): {string.Join(", ", unknown)}");
+    }
+
+    var userAgent = DotEnv.Get("SEC_USER_AGENT", ".env") ?? string.Empty;
+    using var http = new HttpClient(new HttpClientHandler { AutomaticDecompression = System.Net.DecompressionMethods.All });
+    var client = new EdgarClient(http, userAgent, Path.Combine("data", "edgar"), TimeProvider.System);
+
+    var results = new List<FrameBenford>();
+    foreach (var request in EdgarBenford.Frames)
+    {
+        var (frame, source) = await client.GetFrameAsync(request, CancellationToken.None);
+        Console.WriteLine($"{request.Tag} {request.Period}: {frame.Facts.Count} filers{(source.FromCache ? " (cached)" : string.Empty)}");
+        results.Add(EdgarBenford.Analyse(frame, source));
+    }
+
+    Directory.CreateDirectory(output);
+    var path = Path.Combine(output, "edgar_benford.md");
+    await File.WriteAllTextAsync(path, EdgarBenford.Report(results, "dotnet run --project src/AuditAnalytics.Cli -c Release -- edgar-benford --out results"));
+    Console.WriteLine($"Wrote {Path.GetFullPath(path)}");
     return 0;
 }
 

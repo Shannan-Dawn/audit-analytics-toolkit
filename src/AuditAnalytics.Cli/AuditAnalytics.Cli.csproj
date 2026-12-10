@@ -9,6 +9,7 @@
   <ItemGroup>
     <ProjectReference Include="../AuditAnalytics.Evaluation/AuditAnalytics.Evaluation.csproj" />
     <ProjectReference Include="../AuditAnalytics.Reporting/AuditAnalytics.Reporting.csproj" />
+    <ProjectReference Include="../AuditAnalytics.Edgar/AuditAnalytics.Edgar.csproj" />
   </ItemGroup>
 
 </Project>
