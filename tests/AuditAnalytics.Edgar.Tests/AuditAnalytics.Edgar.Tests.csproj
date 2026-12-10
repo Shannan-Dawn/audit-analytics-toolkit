@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="../../src/AuditAnalytics.Edgar/AuditAnalytics.Edgar.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="frame_fixture.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,13 @@
+**/bin/
+**/obj/
+**/TestResults/
+.git/
+.env
+.env.*
+data/*
+!data/sample/
+!data/sample/**
+artifacts/
+results/
+docs/
+.claude/
