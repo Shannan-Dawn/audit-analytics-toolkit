@@ -64,4 +64,16 @@ public sealed class EvaluationRunnerTests
         s.StandardDeviation.Should().BeApproximately(1.290994, 1e-6); // sqrt(5/3)
         Statistic.Of([]).Should().BeNull();
     }
+
+    [Theory]
+    [InlineData(0.00669768831061332, "0.00669768831061")]
+    [InlineData(0.006697688310613319, "0.00669768831061")]
+    [InlineData(0.5, "0.5")]
+    [InlineData(126.29999999999998, "126.3")]
+    public void Json_doubles_keep_twelve_significant_digits_so_last_bit_platform_differences_vanish(double value, string expected)
+    {
+        var json = System.Text.Json.JsonSerializer.Serialize(value, new System.Text.Json.JsonSerializerOptions { Converters = { new TwelveSignificantDigitsConverter() } });
+
+        json.Should().Be(expected);
+    }
 }

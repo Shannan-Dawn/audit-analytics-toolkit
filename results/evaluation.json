@@ -51,8 +51,8 @@
       "scenario": "clean",
       "detector_id": "DUPLICATE_INVOICE",
       "findings_per_ledger": {
-        "mean": 411.03333333333336,
-        "standard_deviation": 70.14933987613477,
+        "mean": 411.033333333,
+        "standard_deviation": 70.1493398761,
         "ledgers": 30
       },
       "true_positives": 0,
@@ -69,13 +69,13 @@
       "detected": 0,
       "recall_by_type": [],
       "false_positives_per10000_entries": {
-        "mean": 358.2244926484053,
-        "standard_deviation": 61.217766385776194,
+        "mean": 358.224492648,
+        "standard_deviation": 61.2177663858,
         "ledgers": 30
       },
       "review_hours_per_ledger": {
-        "mean": 68.50555555555556,
-        "standard_deviation": 11.691556646022462,
+        "mean": 68.5055555556,
+        "standard_deviation": 11.691556646,
         "ledgers": 30
       },
       "false_positives_by_cause": {
@@ -96,7 +96,7 @@
       "detector_id": "THRESHOLD_HUGGING",
       "findings_per_ledger": {
         "mean": 47.7,
-        "standard_deviation": 14.455997442894265,
+        "standard_deviation": 14.4559974429,
         "ledgers": 30
       },
       "true_positives": 0,
@@ -113,13 +113,13 @@
       "detected": 0,
       "recall_by_type": [],
       "false_positives_per10000_entries": {
-        "mean": 41.564593676652564,
-        "standard_deviation": 12.559632672181337,
+        "mean": 41.5645936767,
+        "standard_deviation": 12.5596326722,
         "ledgers": 30
       },
       "review_hours_per_ledger": {
         "mean": 7.95,
-        "standard_deviation": 2.409332907149044,
+        "standard_deviation": 2.40933290715,
         "ledgers": 30
       },
       "false_positives_by_cause": {
@@ -137,8 +137,8 @@
       "scenario": "clean",
       "detector_id": "SPLIT_PURCHASE",
       "findings_per_ledger": {
-        "mean": 219.43333333333334,
-        "standard_deviation": 53.91160282852134,
+        "mean": 219.433333333,
+        "standard_deviation": 53.9116028285,
         "ledgers": 30
       },
       "true_positives": 0,
@@ -155,13 +155,13 @@
       "detected": 0,
       "recall_by_type": [],
       "false_positives_per10000_entries": {
-        "mean": 191.21936128205317,
-        "standard_deviation": 46.88849132299931,
+        "mean": 191.219361282,
+        "standard_deviation": 46.888491323,
         "ledgers": 30
       },
       "review_hours_per_ledger": {
-        "mean": 36.572222222222216,
-        "standard_deviation": 8.985267138086888,
+        "mean": 36.5722222222,
+        "standard_deviation": 8.98526713809,
         "ledgers": 30
       },
       "false_positives_by_cause": {
@@ -179,7 +179,7 @@
       "detector_id": "ROUND_AMOUNT",
       "findings_per_ledger": {
         "mean": 69.9,
-        "standard_deviation": 13.626419571730043,
+        "standard_deviation": 13.6264195717,
         "ledgers": 30
       },
       "true_positives": 0,
@@ -196,13 +196,13 @@
       "detected": 0,
       "recall_by_type": [],
       "false_positives_per10000_entries": {
-        "mean": 60.91839598198684,
-        "standard_deviation": 11.886942762657815,
+        "mean": 60.918395982,
+        "standard_deviation": 11.8869427627,
         "ledgers": 30
       },
       "review_hours_per_ledger": {
         "mean": 11.65,
-        "standard_deviation": 2.271069928621674,
+        "standard_deviation": 2.27106992862,
         "ledgers": 30
       },
       "false_positives_by_cause": {
@@ -285,7 +285,7 @@
       "detector_id": "ACCOUNT_OUTLIER",
       "findings_per_ledger": {
         "mean": 9.5,
-        "standard_deviation": 3.8214458357880816,
+        "standard_deviation": 3.82144583579,
         "ledgers": 30
       },
       "true_positives": 0,
@@ -302,13 +302,13 @@
       "detected": 0,
       "recall_by_type": [],
       "false_positives_per10000_entries": {
-        "mean": 8.282578350116626,
-        "standard_deviation": 3.3420379376001224,
+        "mean": 8.28257835012,
+        "standard_deviation": 3.3420379376,
         "ledgers": 30
       },
       "review_hours_per_ledger": {
-        "mean": 1.5833333333333335,
-        "standard_deviation": 0.6369076392980136,
+        "mean": 1.58333333333,
+        "standard_deviation": 0.636907639298,
         "ledgers": 30
       },
       "false_positives_by_cause": {
@@ -324,8 +324,8 @@
       "scenario": "default",
       "detector_id": "DUPLICATE_INVOICE",
       "findings_per_ledger": {
-        "mean": 442.6666666666667,
-        "standard_deviation": 69.40750895148575,
+        "mean": 442.666666667,
+        "standard_deviation": 69.4075089515,
         "ledgers": 30
       },
       "true_positives": 1018,
@@ -333,13 +333,13 @@
       "false_positives": 12141,
       "neutral": 121,
       "precision": {
-        "mean": 0.07922719372283907,
-        "standard_deviation": 0.014969596487441103,
+        "mean": 0.0792271937228,
+        "standard_deviation": 0.0149695964874,
         "ledgers": 30
       },
       "recall": {
-        "mean": 0.9746666666666669,
-        "standard_deviation": 0.03059561985028231,
+        "mean": 0.974666666667,
+        "standard_deviation": 0.0305956198503,
         "ledgers": 30
       },
       "positives": 750,
@@ -363,21 +363,21 @@
           "positives": 360,
           "detected": 341,
           "per_ledger": {
-            "mean": 0.9465016465016465,
-            "standard_deviation": 0.0632236914977463,
+            "mean": 0.946501646502,
+            "standard_deviation": 0.0632236914977,
             "ledgers": 30
           },
-          "pooled": 0.9472222222222222
+          "pooled": 0.947222222222
         }
       ],
       "false_positives_per10000_entries": {
-        "mean": 347.46496746777484,
-        "standard_deviation": 59.7052363115327,
+        "mean": 347.464967468,
+        "standard_deviation": 59.7052363115,
         "ledgers": 30
       },
       "review_hours_per_ledger": {
-        "mean": 73.7777777777778,
-        "standard_deviation": 11.567918158580959,
+        "mean": 73.7777777778,
+        "standard_deviation": 11.5679181586,
         "ledgers": 30
       },
       "false_positives_by_cause": {
@@ -389,16 +389,16 @@
         "DUPLICATE_INVOICE\u002BROUND_AMOUNT\u002BTHRESHOLD_HUGGING": 10,
         "DUPLICATE_INVOICE\u002BTHRESHOLD_HUGGING": 10
       },
-      "pooled_precision": 0.07736150163386275,
-      "pooled_recall": 0.9746666666666667,
-      "own_target_share": 0.831041257367387
+      "pooled_precision": 0.0773615016339,
+      "pooled_recall": 0.974666666667,
+      "own_target_share": 0.831041257367
     },
     {
       "scenario": "default",
       "detector_id": "THRESHOLD_HUGGING",
       "findings_per_ledger": {
-        "mean": 58.266666666666666,
-        "standard_deviation": 13.748813950936686,
+        "mean": 58.2666666667,
+        "standard_deviation": 13.7488139509,
         "ledgers": 30
       },
       "true_positives": 320,
@@ -406,13 +406,13 @@
       "false_positives": 1420,
       "neutral": 8,
       "precision": {
-        "mean": 0.1975517287609997,
-        "standard_deviation": 0.07806842588423996,
+        "mean": 0.197551728761,
+        "standard_deviation": 0.0780684258842,
         "ledgers": 30
       },
       "recall": {
-        "mean": 0.4649999999999999,
-        "standard_deviation": 0.10516817402420851,
+        "mean": 0.465,
+        "standard_deviation": 0.105168174024,
         "ledgers": 30
       },
       "positives": 600,
@@ -444,13 +444,13 @@
         }
       ],
       "false_positives_per10000_entries": {
-        "mean": 40.6311880435594,
-        "standard_deviation": 12.321795991491177,
+        "mean": 40.6311880436,
+        "standard_deviation": 12.3217959915,
         "ledgers": 30
       },
       "review_hours_per_ledger": {
-        "mean": 9.71111111111111,
-        "standard_deviation": 2.2914689918227813,
+        "mean": 9.71111111111,
+        "standard_deviation": 2.29146899182,
         "ledgers": 30
       },
       "false_positives_by_cause": {
@@ -460,7 +460,7 @@
         "ACCOUNT_OUTLIER\u002BTHRESHOLD_HUGGING": 19,
         "DUPLICATE_INVOICE\u002BROUND_AMOUNT\u002BTHRESHOLD_HUGGING": 12
       },
-      "pooled_precision": 0.1839080459770115,
+      "pooled_precision": 0.183908045977,
       "pooled_recall": 0.465,
       "own_target_share": 0.871875
     },
@@ -468,8 +468,8 @@
       "scenario": "default",
       "detector_id": "SPLIT_PURCHASE",
       "findings_per_ledger": {
-        "mean": 234.46666666666667,
-        "standard_deviation": 52.63913146053551,
+        "mean": 234.466666667,
+        "standard_deviation": 52.6391314605,
         "ledgers": 30
       },
       "true_positives": 877,
@@ -477,13 +477,13 @@
       "false_positives": 6124,
       "neutral": 33,
       "precision": {
-        "mean": 0.12955808242825295,
-        "standard_deviation": 0.02715869645836476,
+        "mean": 0.129558082428,
+        "standard_deviation": 0.0271586964584,
         "ledgers": 30
       },
       "recall": {
-        "mean": 0.9966666666666666,
-        "standard_deviation": 0.01825741858350552,
+        "mean": 0.996666666667,
+        "standard_deviation": 0.0182574185835,
         "ledgers": 30
       },
       "positives": 300,
@@ -507,21 +507,21 @@
           "positives": 149,
           "detected": 148,
           "per_ledger": {
-            "mean": 0.9952380952380953,
-            "standard_deviation": 0.02608202654786504,
+            "mean": 0.995238095238,
+            "standard_deviation": 0.0260820265479,
             "ledgers": 30
           },
-          "pooled": 0.9932885906040269
+          "pooled": 0.993288590604
         }
       ],
       "false_positives_per10000_entries": {
-        "mean": 175.23937171288375,
-        "standard_deviation": 42.46594220189359,
+        "mean": 175.239371713,
+        "standard_deviation": 42.4659422019,
         "ledgers": 30
       },
       "review_hours_per_ledger": {
-        "mean": 39.077777777777776,
-        "standard_deviation": 8.773188576755919,
+        "mean": 39.0777777778,
+        "standard_deviation": 8.77318857676,
         "ledgers": 30
       },
       "false_positives_by_cause": {
@@ -530,16 +530,16 @@
         "ACCOUNT_OUTLIER": 53,
         "ACCOUNT_OUTLIER\u002BTHRESHOLD_HUGGING": 22
       },
-      "pooled_precision": 0.12526781888301672,
-      "pooled_recall": 0.9966666666666667,
-      "own_target_share": 0.37400228050171036
+      "pooled_precision": 0.125267818883,
+      "pooled_recall": 0.996666666667,
+      "own_target_share": 0.374002280502
     },
     {
       "scenario": "default",
       "detector_id": "ROUND_AMOUNT",
       "findings_per_ledger": {
-        "mean": 83.33333333333333,
-        "standard_deviation": 14.11854572303158,
+        "mean": 83.3333333333,
+        "standard_deviation": 14.118545723,
         "ledgers": 30
       },
       "true_positives": 406,
@@ -547,13 +547,13 @@
       "false_positives": 2089,
       "neutral": 5,
       "precision": {
-        "mean": 0.16663123353971981,
-        "standard_deviation": 0.02807994823880562,
+        "mean": 0.16663123354,
+        "standard_deviation": 0.0280799482388,
         "ledgers": 30
       },
       "recall": {
-        "mean": 0.8933333333333334,
-        "standard_deviation": 0.08322982076836462,
+        "mean": 0.893333333333,
+        "standard_deviation": 0.0832298207684,
         "ledgers": 30
       },
       "positives": 450,
@@ -577,21 +577,21 @@
           "positives": 200,
           "detected": 152,
           "per_ledger": {
-            "mean": 0.7747354497354498,
-            "standard_deviation": 0.16257913223141304,
+            "mean": 0.774735449735,
+            "standard_deviation": 0.162579132231,
             "ledgers": 30
           },
           "pooled": 0.76
         }
       ],
       "false_positives_per10000_entries": {
-        "mean": 59.78495549897011,
-        "standard_deviation": 11.869069806309014,
+        "mean": 59.784955499,
+        "standard_deviation": 11.8690698063,
         "ledgers": 30
       },
       "review_hours_per_ledger": {
-        "mean": 13.888888888888891,
-        "standard_deviation": 2.353090953838597,
+        "mean": 13.8888888889,
+        "standard_deviation": 2.35309095384,
         "ledgers": 30
       },
       "false_positives_by_cause": {
@@ -601,9 +601,9 @@
         "DUPLICATE_INVOICE\u002BROUND_AMOUNT\u002BTHRESHOLD_HUGGING": 24,
         "unlabelled": 10
       },
-      "pooled_precision": 0.1627254509018036,
-      "pooled_recall": 0.8933333333333333,
-      "own_target_share": 0.9901477832512315
+      "pooled_precision": 0.162725450902,
+      "pooled_recall": 0.893333333333,
+      "own_target_share": 0.990147783251
     },
     {
       "scenario": "default",
@@ -714,8 +714,8 @@
         "ledgers": 30
       },
       "review_hours_per_ledger": {
-        "mean": 1.6666666666666663,
-        "standard_deviation": 4.516810283266961E-16,
+        "mean": 1.66666666667,
+        "standard_deviation": 4.51681028327E-16,
         "ledgers": 30
       },
       "false_positives_by_cause": {},
@@ -728,7 +728,7 @@
       "detector_id": "ACCOUNT_OUTLIER",
       "findings_per_ledger": {
         "mean": 21.7,
-        "standard_deviation": 7.363235795444171,
+        "standard_deviation": 7.36323579544,
         "ledgers": 30
       },
       "true_positives": 389,
@@ -736,13 +736,13 @@
       "false_positives": 262,
       "neutral": 0,
       "precision": {
-        "mean": 0.5851258761384284,
-        "standard_deviation": 0.13012751245721707,
+        "mean": 0.585125876138,
+        "standard_deviation": 0.130127512457,
         "ledgers": 30
       },
       "recall": {
-        "mean": 0.16444444444444448,
-        "standard_deviation": 0.1419441726459672,
+        "mean": 0.164444444444,
+        "standard_deviation": 0.141944172646,
         "ledgers": 30
       },
       "positives": 450,
@@ -754,11 +754,11 @@
           "positives": 220,
           "detected": 74,
           "per_ledger": {
-            "mean": 0.31790700040700043,
-            "standard_deviation": 0.23152369989614346,
+            "mean": 0.317907000407,
+            "standard_deviation": 0.231523699896,
             "ledgers": 30
           },
-          "pooled": 0.33636363636363636
+          "pooled": 0.336363636364
         },
         {
           "anomaly_type": "ACCOUNT_OUTLIER",
@@ -774,13 +774,13 @@
         }
       ],
       "false_positives_per10000_entries": {
-        "mean": 7.500743497007519,
-        "standard_deviation": 2.99042099695031,
+        "mean": 7.50074349701,
+        "standard_deviation": 2.99042099695,
         "ledgers": 30
       },
       "review_hours_per_ledger": {
-        "mean": 3.6166666666666667,
-        "standard_deviation": 1.2272059659073618,
+        "mean": 3.61666666667,
+        "standard_deviation": 1.22720596591,
         "ledgers": 30
       },
       "false_positives_by_cause": {
@@ -788,16 +788,16 @@
         "unlabelled": 58,
         "ACCOUNT_OUTLIER\u002BTHRESHOLD_HUGGING": 1
       },
-      "pooled_precision": 0.5975422427035331,
-      "pooled_recall": 0.16444444444444445,
-      "own_target_share": 0.19023136246786632
+      "pooled_precision": 0.597542242704,
+      "pooled_recall": 0.164444444444,
+      "own_target_share": 0.190231362468
     },
     {
       "scenario": "hard",
       "detector_id": "DUPLICATE_INVOICE",
       "findings_per_ledger": {
         "mean": 441.4,
-        "standard_deviation": 69.68035393235263,
+        "standard_deviation": 69.6803539324,
         "ledgers": 30
       },
       "true_positives": 996,
@@ -805,13 +805,13 @@
       "false_positives": 12127,
       "neutral": 119,
       "precision": {
-        "mean": 0.07741772152769885,
-        "standard_deviation": 0.012837137369276495,
+        "mean": 0.0774177215277,
+        "standard_deviation": 0.0128371373693,
         "ledgers": 30
       },
       "recall": {
-        "mean": 0.9360000000000002,
-        "standard_deviation": 0.059049949633544464,
+        "mean": 0.936,
+        "standard_deviation": 0.0590499496335,
         "ledgers": 30
       },
       "positives": 750,
@@ -823,21 +823,21 @@
           "positives": 750,
           "detected": 702,
           "per_ledger": {
-            "mean": 0.9360000000000002,
-            "standard_deviation": 0.059049949633544464,
+            "mean": 0.936,
+            "standard_deviation": 0.0590499496335,
             "ledgers": 30
           },
           "pooled": 0.936
         }
       ],
       "false_positives_per10000_entries": {
-        "mean": 347.0995268917103,
-        "standard_deviation": 59.07119137705518,
+        "mean": 347.099526892,
+        "standard_deviation": 59.0711913771,
         "ledgers": 30
       },
       "review_hours_per_ledger": {
-        "mean": 73.56666666666666,
-        "standard_deviation": 11.613392322058772,
+        "mean": 73.5666666667,
+        "standard_deviation": 11.6133923221,
         "ledgers": 30
       },
       "false_positives_by_cause": {
@@ -849,16 +849,16 @@
         "DUPLICATE_INVOICE\u002BROUND_AMOUNT\u002BTHRESHOLD_HUGGING": 10,
         "DUPLICATE_INVOICE\u002BTHRESHOLD_HUGGING": 10
       },
-      "pooled_precision": 0.07589727958546064,
+      "pooled_precision": 0.0758972795855,
       "pooled_recall": 0.936,
-      "own_target_share": 0.8112449799196787
+      "own_target_share": 0.81124497992
     },
     {
       "scenario": "hard",
       "detector_id": "THRESHOLD_HUGGING",
       "findings_per_ledger": {
-        "mean": 49.06666666666667,
-        "standard_deviation": 14.294762323489591,
+        "mean": 49.0666666667,
+        "standard_deviation": 14.2947623235,
         "ledgers": 30
       },
       "true_positives": 44,
@@ -866,8 +866,8 @@
       "false_positives": 1423,
       "neutral": 5,
       "precision": {
-        "mean": 0.033003456918617294,
-        "standard_deviation": 0.023127663616118864,
+        "mean": 0.0330034569186,
+        "standard_deviation": 0.0231276636161,
         "ledgers": 30
       },
       "recall": {
@@ -892,13 +892,13 @@
         }
       ],
       "false_positives_per10000_entries": {
-        "mean": 40.721911477636965,
-        "standard_deviation": 12.329872562571724,
+        "mean": 40.7219114776,
+        "standard_deviation": 12.3298725626,
         "ledgers": 30
       },
       "review_hours_per_ledger": {
-        "mean": 8.177777777777779,
-        "standard_deviation": 2.3824603872482646,
+        "mean": 8.17777777778,
+        "standard_deviation": 2.38246038725,
         "ledgers": 30
       },
       "false_positives_by_cause": {
@@ -908,7 +908,7 @@
         "ACCOUNT_OUTLIER\u002BTHRESHOLD_HUGGING": 19,
         "DUPLICATE_INVOICE\u002BROUND_AMOUNT\u002BTHRESHOLD_HUGGING": 12
       },
-      "pooled_precision": 0.029993183367416496,
+      "pooled_precision": 0.0299931833674,
       "pooled_recall": 0,
       "own_target_share": 0
     },
@@ -916,8 +916,8 @@
       "scenario": "hard",
       "detector_id": "SPLIT_PURCHASE",
       "findings_per_ledger": {
-        "mean": 234.66666666666666,
-        "standard_deviation": 53.448223952514645,
+        "mean": 234.666666667,
+        "standard_deviation": 53.4482239525,
         "ledgers": 30
       },
       "true_positives": 873,
@@ -925,13 +925,13 @@
       "false_positives": 6090,
       "neutral": 77,
       "precision": {
-        "mean": 0.1291621377869986,
-        "standard_deviation": 0.027794510234358735,
+        "mean": 0.129162137787,
+        "standard_deviation": 0.0277945102344,
         "ledgers": 30
       },
       "recall": {
-        "mean": 0.9966666666666666,
-        "standard_deviation": 0.01825741858350552,
+        "mean": 0.996666666667,
+        "standard_deviation": 0.0182574185835,
         "ledgers": 30
       },
       "positives": 300,
@@ -943,21 +943,21 @@
           "positives": 300,
           "detected": 299,
           "per_ledger": {
-            "mean": 0.9966666666666666,
-            "standard_deviation": 0.01825741858350552,
+            "mean": 0.996666666667,
+            "standard_deviation": 0.0182574185835,
             "ledgers": 30
           },
-          "pooled": 0.9966666666666667
+          "pooled": 0.996666666667
         }
       ],
       "false_positives_per10000_entries": {
-        "mean": 174.2885620696597,
-        "standard_deviation": 42.38051651509413,
+        "mean": 174.28856207,
+        "standard_deviation": 42.3805165151,
         "ledgers": 30
       },
       "review_hours_per_ledger": {
-        "mean": 39.11111111111111,
-        "standard_deviation": 8.908037325419109,
+        "mean": 39.1111111111,
+        "standard_deviation": 8.90803732542,
         "ledgers": 30
       },
       "false_positives_by_cause": {
@@ -966,16 +966,16 @@
         "ACCOUNT_OUTLIER": 51,
         "ACCOUNT_OUTLIER\u002BTHRESHOLD_HUGGING": 24
       },
-      "pooled_precision": 0.12537699267557087,
-      "pooled_recall": 0.9966666666666667,
-      "own_target_share": 0.38602520045819017
+      "pooled_precision": 0.125376992676,
+      "pooled_recall": 0.996666666667,
+      "own_target_share": 0.386025200458
     },
     {
       "scenario": "hard",
       "detector_id": "ROUND_AMOUNT",
       "findings_per_ledger": {
-        "mean": 81.26666666666667,
-        "standard_deviation": 13.541591953816885,
+        "mean": 81.2666666667,
+        "standard_deviation": 13.5415919538,
         "ledgers": 30
       },
       "true_positives": 344,
@@ -983,13 +983,13 @@
       "false_positives": 2086,
       "neutral": 8,
       "precision": {
-        "mean": 0.14537642487381225,
-        "standard_deviation": 0.03209794222382484,
+        "mean": 0.145376424874,
+        "standard_deviation": 0.0320979422238,
         "ledgers": 30
       },
       "recall": {
-        "mean": 0.7555555555555559,
-        "standard_deviation": 0.10839594418241837,
+        "mean": 0.755555555556,
+        "standard_deviation": 0.108395944182,
         "ledgers": 30
       },
       "positives": 450,
@@ -1001,21 +1001,21 @@
           "positives": 450,
           "detected": 340,
           "per_ledger": {
-            "mean": 0.7555555555555559,
-            "standard_deviation": 0.10839594418241837,
+            "mean": 0.755555555556,
+            "standard_deviation": 0.108395944182,
             "ledgers": 30
           },
-          "pooled": 0.7555555555555555
+          "pooled": 0.755555555556
         }
       ],
       "false_positives_per10000_entries": {
-        "mean": 59.70420880584744,
-        "standard_deviation": 11.693756179861284,
+        "mean": 59.7042088058,
+        "standard_deviation": 11.6937561799,
         "ledgers": 30
       },
       "review_hours_per_ledger": {
-        "mean": 13.544444444444444,
-        "standard_deviation": 2.256931992302814,
+        "mean": 13.5444444444,
+        "standard_deviation": 2.2569319923,
         "ledgers": 30
       },
       "false_positives_by_cause": {
@@ -1025,9 +1025,9 @@
         "DUPLICATE_INVOICE\u002BROUND_AMOUNT\u002BTHRESHOLD_HUGGING": 24,
         "unlabelled": 10
       },
-      "pooled_precision": 0.14156378600823044,
-      "pooled_recall": 0.7555555555555555,
-      "own_target_share": 0.9883720930232558
+      "pooled_precision": 0.141563786008,
+      "pooled_recall": 0.755555555556,
+      "own_target_share": 0.988372093023
     },
     {
       "scenario": "hard",
@@ -1138,8 +1138,8 @@
         "ledgers": 30
       },
       "review_hours_per_ledger": {
-        "mean": 1.6666666666666663,
-        "standard_deviation": 4.516810283266961E-16,
+        "mean": 1.66666666667,
+        "standard_deviation": 4.51681028327E-16,
         "ledgers": 30
       },
       "false_positives_by_cause": {},
@@ -1151,8 +1151,8 @@
       "scenario": "hard",
       "detector_id": "ACCOUNT_OUTLIER",
       "findings_per_ledger": {
-        "mean": 19.533333333333335,
-        "standard_deviation": 8.139869241232798,
+        "mean": 19.5333333333,
+        "standard_deviation": 8.13986924123,
         "ledgers": 30
       },
       "true_positives": 321,
@@ -1160,8 +1160,8 @@
       "false_positives": 265,
       "neutral": 0,
       "precision": {
-        "mean": 0.5210924970123917,
-        "standard_deviation": 0.15922247215402308,
+        "mean": 0.521092497012,
+        "standard_deviation": 0.159222472154,
         "ledgers": 30
       },
       "recall": {
@@ -1186,13 +1186,13 @@
         }
       ],
       "false_positives_per10000_entries": {
-        "mean": 7.58716969837243,
-        "standard_deviation": 3.0418959043237237,
+        "mean": 7.58716969837,
+        "standard_deviation": 3.04189590432,
         "ledgers": 30
       },
       "review_hours_per_ledger": {
-        "mean": 3.2555555555555546,
-        "standard_deviation": 1.3566448735387997,
+        "mean": 3.25555555556,
+        "standard_deviation": 1.35664487354,
         "ledgers": 30
       },
       "false_positives_by_cause": {
@@ -1200,7 +1200,7 @@
         "unlabelled": 61,
         "ACCOUNT_OUTLIER\u002BTHRESHOLD_HUGGING": 1
       },
-      "pooled_precision": 0.5477815699658704,
+      "pooled_precision": 0.547781569966,
       "pooled_recall": 0,
       "own_target_share": 0
     }
@@ -1224,8 +1224,8 @@
       "flagged_items": 42088,
       "flagged_anomaly_items": 0,
       "review_hours_per_ledger": {
-        "mean": 126.2611111111111,
-        "standard_deviation": 12.312010406729998,
+        "mean": 126.261111111,
+        "standard_deviation": 12.3120104067,
         "ledgers": 30
       },
       "pooled_recall": null,
@@ -1239,13 +1239,13 @@
         "ledgers": 30
       },
       "recall": {
-        "mean": 0.8609090909090908,
-        "standard_deviation": 0.019708621262435267,
+        "mean": 0.860909090909,
+        "standard_deviation": 0.0197086212624,
         "ledgers": 30
       },
       "precision": {
-        "mean": 0.07329552826467678,
-        "standard_deviation": 0.008595854035571518,
+        "mean": 0.0732955282647,
+        "standard_deviation": 0.00859585403557,
         "ledgers": 30
       },
       "groups": 3300,
@@ -1253,12 +1253,12 @@
       "flagged_items": 45271,
       "flagged_anomaly_items": 3275,
       "review_hours_per_ledger": {
-        "mean": 144.23888888888894,
-        "standard_deviation": 12.36634935718744,
+        "mean": 144.238888889,
+        "standard_deviation": 12.3663493572,
         "ledgers": 30
       },
-      "pooled_recall": 0.860909090909091,
-      "pooled_precision": 0.07234211747034526
+      "pooled_recall": 0.860909090909,
+      "pooled_precision": 0.0723421174703
     },
     {
       "scenario": "hard",
@@ -1268,13 +1268,13 @@
         "ledgers": 30
       },
       "recall": {
-        "mean": 0.7984848484848484,
-        "standard_deviation": 0.02944178419843656,
+        "mean": 0.798484848485,
+        "standard_deviation": 0.0294417841984,
         "ledgers": 30
       },
       "precision": {
-        "mean": 0.06867642677209769,
-        "standard_deviation": 0.007753537037357901,
+        "mean": 0.0686764267721,
+        "standard_deviation": 0.00775353703736,
         "ledgers": 30
       },
       "groups": 3300,
@@ -1282,12 +1282,12 @@
       "flagged_items": 45100,
       "flagged_anomaly_items": 3059,
       "review_hours_per_ledger": {
-        "mean": 141.82222222222222,
-        "standard_deviation": 12.180470309491694,
+        "mean": 141.822222222,
+        "standard_deviation": 12.1804703095,
         "ledgers": 30
       },
-      "pooled_recall": 0.7984848484848485,
-      "pooled_precision": 0.0678270509977827
+      "pooled_recall": 0.798484848485,
+      "pooled_precision": 0.0678270509978
     }
   ],
   "benford": [
@@ -1297,18 +1297,18 @@
       "first_digit_alarms": 0,
       "first_two_digits_alarms": 0,
       "first_digit_mad": {
-        "mean": 0.00669768831061332,
-        "standard_deviation": 0.0034192291426294163,
+        "mean": 0.00669768831061,
+        "standard_deviation": 0.00341922914263,
         "ledgers": 30
       },
       "first_two_digits_mad": {
-        "mean": 0.0013385244131511364,
-        "standard_deviation": 0.0002357648637863526,
+        "mean": 0.00133852441315,
+        "standard_deviation": 0.000235764863786,
         "ledgers": 30
       },
       "amounts": {
-        "mean": 5035.933333333333,
-        "standard_deviation": 0.2537081317024623,
+        "mean": 5035.93333333,
+        "standard_deviation": 0.253708131702,
         "ledgers": 30
       }
     },
@@ -1318,18 +1318,18 @@
       "first_digit_alarms": 0,
       "first_two_digits_alarms": 0,
       "first_digit_mad": {
-        "mean": 0.006705995868028782,
-        "standard_deviation": 0.0034335332180268044,
+        "mean": 0.00670599586803,
+        "standard_deviation": 0.00343353321803,
         "ledgers": 30
       },
       "first_two_digits_mad": {
-        "mean": 0.0013351544660917972,
-        "standard_deviation": 0.0002376189194407651,
+        "mean": 0.00133515446609,
+        "standard_deviation": 0.000237618919441,
         "ledgers": 30
       },
       "amounts": {
-        "mean": 5035.933333333333,
-        "standard_deviation": 0.2537081317024623,
+        "mean": 5035.93333333,
+        "standard_deviation": 0.253708131702,
         "ledgers": 30
       }
     },
@@ -1339,18 +1339,18 @@
       "first_digit_alarms": 0,
       "first_two_digits_alarms": 0,
       "first_digit_mad": {
-        "mean": 0.007119987892886703,
-        "standard_deviation": 0.003365803601020909,
+        "mean": 0.00711998789289,
+        "standard_deviation": 0.00336580360102,
         "ledgers": 30
       },
       "first_two_digits_mad": {
-        "mean": 0.0013545405522984006,
-        "standard_deviation": 0.0002516773469319622,
+        "mean": 0.0013545405523,
+        "standard_deviation": 0.000251677346932,
         "ledgers": 30
       },
       "amounts": {
-        "mean": 5035.966666666666,
-        "standard_deviation": 0.1825741858350553,
+        "mean": 5035.96666667,
+        "standard_deviation": 0.182574185835,
         "ledgers": 30
       }
     },
@@ -1360,18 +1360,18 @@
       "first_digit_alarms": 2,
       "first_two_digits_alarms": 0,
       "first_digit_mad": {
-        "mean": 0.008580276334877306,
-        "standard_deviation": 0.0033757842065466875,
+        "mean": 0.00858027633488,
+        "standard_deviation": 0.00337578420655,
         "ledgers": 30
       },
       "first_two_digits_mad": {
-        "mean": 0.0014258483025560561,
-        "standard_deviation": 0.00025102932186771016,
+        "mean": 0.00142584830256,
+        "standard_deviation": 0.000251029321868,
         "ledgers": 30
       },
       "amounts": {
-        "mean": 5035.933333333333,
-        "standard_deviation": 0.2537081317024623,
+        "mean": 5035.93333333,
+        "standard_deviation": 0.253708131702,
         "ledgers": 30
       }
     },
@@ -1381,18 +1381,18 @@
       "first_digit_alarms": 9,
       "first_two_digits_alarms": 2,
       "first_digit_mad": {
-        "mean": 0.013702853051655433,
-        "standard_deviation": 0.003161833366197131,
+        "mean": 0.0137028530517,
+        "standard_deviation": 0.0031618333662,
         "ledgers": 30
       },
       "first_two_digits_mad": {
-        "mean": 0.0017482083180015969,
-        "standard_deviation": 0.000253524010030577,
+        "mean": 0.001748208318,
+        "standard_deviation": 0.000253524010031,
         "ledgers": 30
       },
       "amounts": {
-        "mean": 5035.933333333333,
-        "standard_deviation": 0.2537081317024623,
+        "mean": 5035.93333333,
+        "standard_deviation": 0.253708131702,
         "ledgers": 30
       }
     }

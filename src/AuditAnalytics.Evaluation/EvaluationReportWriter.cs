@@ -22,7 +22,7 @@ public static class EvaluationReportWriter
         WriteIndented = true,
         PropertyNamingPolicy = JsonNamingPolicy.SnakeCaseLower,
         DictionaryKeyPolicy = null,
-        Converters = { new JsonStringEnumConverter(JsonNamingPolicy.SnakeCaseLower) },
+        Converters = { new JsonStringEnumConverter(JsonNamingPolicy.SnakeCaseLower), new TwelveSignificantDigitsConverter() },
     };
 
     public static async Task WriteAsync(EvaluationRun run, EvaluationSummary summary, string directory, CancellationToken cancellationToken)
@@ -187,4 +187,24 @@ public static class EvaluationReportWriter
     private static string Inv(int value) => value.ToString(CultureInfo.InvariantCulture);
 
     private static string Inv(ulong value) => value.ToString(CultureInfo.InvariantCulture);
+}
+
+/// <summary>
+/// Writes doubles with 12 significant digits (ADR-0018 amendment). Math.Log10 and friends may differ in the
+/// last bit between CPU architectures, which changed the 16th-17th digit of some Benford means between
+/// macOS arm64 and Linux x64. Twelve digits are far beyond what the numbers can support, and identical on both.
+/// </summary>
+internal sealed class TwelveSignificantDigitsConverter : JsonConverter<double>
+{
+    public override double Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) => reader.GetDouble();
+
+    public override void Write(Utf8JsonWriter writer, double value, JsonSerializerOptions options)
+    {
+        if (!double.IsFinite(value))
+        {
+            throw new InvalidOperationException("Evaluation results must be finite numbers.");
+        }
+
+        writer.WriteNumberValue(double.Parse(value.ToString("G12", CultureInfo.InvariantCulture), CultureInfo.InvariantCulture));
+    }
 }

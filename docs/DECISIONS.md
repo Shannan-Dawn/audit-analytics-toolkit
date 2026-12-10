@@ -395,6 +395,12 @@ public interface IDetector
 
 **Consequences.** These rules are frozen. Any later change needs a new ADR, and the old and new numbers are both reported.
 
+**Amendment (2026-12-10): platform-independent JSON.**
+- The first CI run on Linux x64 differed from the committed macOS arm64 results only in `evaluation.json`, in the 16th–17th significant digit of 12 Benford MAD means and standard deviations. The cause is `Math.Log10`, which may round the last bit differently per CPU architecture.
+- `evaluation.md` and `per_ledger.csv` were identical, so no reported number changed.
+- `evaluation.json` now writes doubles with 12 significant digits. The 12 differing values agree to that precision on both platforms.
+- The scoring rules are unchanged.
+
 ---
 
 ## ADR-0019: Analysis service and working paper
