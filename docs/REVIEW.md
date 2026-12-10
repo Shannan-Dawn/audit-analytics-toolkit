@@ -61,7 +61,7 @@ Written at the end of M5 (2026-12-10) from the point of view of a sceptical hiri
 ## 5. "Did you actually build this, and can you explain it?"
 
 **The weakness.**
-- The repository is large for a 2–4 week student project: 17 projects (8 libraries and applications, 9 test projects), 22 ADRs and 232 tests.
+- The repository is large for a 2–4 week student project: 17 projects (8 libraries and applications, 9 test projects), 22 ADRs and 236 tests.
 - It was built with an AI coding assistant.
 - An interviewer will probe whether you understand the details, or only the summary.
 

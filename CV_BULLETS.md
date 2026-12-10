@@ -9,7 +9,7 @@ Every number here is produced by code in this repository. The table in section 2
    - Separate ground truth, benign look-alikes and clean ledgers, and parameters frozen before scoring.
    - The evaluation runs from one command; CI fails if the committed results drift.
    - Showed that Benford's law raised an alarm in only 9 of 30 ledgers even with 20% invented amounts.
-3. **Delivered an ASP.NET Core REST API and Blazor UI** that export an audit working paper in Excel. Each finding comes with its audit assertion, follow-up procedure and the SHA-256 of the tested file. Also built monetary-unit sampling and Benford on 5 SEC EDGAR frames. The repository has 232 xUnit tests and CI with secret scanning.
+3. **Delivered an ASP.NET Core REST API and Blazor UI** that export an audit working paper in Excel. Each finding comes with its audit assertion, follow-up procedure and the SHA-256 of the tested file. Also built monetary-unit sampling and Benford on 5 SEC EDGAR frames. The repository has 236 xUnit tests and CI with secret scanning.
 
 ## 2. Where each number comes from
 
@@ -25,7 +25,7 @@ Every number here is produced by code in this repository. The table in section 2
 | 0 of 30 | First-digit Benford alarms at 2% and at 5% | same | same |
 | 97.5% / 7.9% | Duplicate-invoice recall and precision, default | same | `results/evaluation.md`, default table |
 | 0.0% | Recall on hard threshold-hugging and hard outlier variants | same | `results/evaluation.md`, recall by type |
-| 232 | xUnit tests, all passing | `dotnet test -c Release` (summary line `total: 232`) | — |
+| 236 | xUnit tests, all passing | `dotnet test -c Release` (summary line `total: 236`) | — |
 | 5 | SEC EDGAR XBRL frames analysed (24,765 filer values in total) | `dotnet run --project src/AuditAnalytics.Cli -c Release -- edgar-benford --out results` | `results/edgar_benford.md` |
 | 0.0027–0.0049 | First-digit MAD on those frames ("close") | same | same |
 
