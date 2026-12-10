@@ -3,6 +3,7 @@
     <Project Path="src/AuditAnalytics.Cli/AuditAnalytics.Cli.csproj" />
     <Project Path="src/AuditAnalytics.Core/AuditAnalytics.Core.csproj" />
     <Project Path="src/AuditAnalytics.Csv/AuditAnalytics.Csv.csproj" />
+    <Project Path="src/AuditAnalytics.Edgar/AuditAnalytics.Edgar.csproj" />
     <Project Path="src/AuditAnalytics.Evaluation/AuditAnalytics.Evaluation.csproj" />
     <Project Path="src/AuditAnalytics.Generator/AuditAnalytics.Generator.csproj" />
     <Project Path="src/AuditAnalytics.Reporting/AuditAnalytics.Reporting.csproj" />
@@ -12,6 +13,7 @@
     <Project Path="tests/AuditAnalytics.Architecture.Tests/AuditAnalytics.Architecture.Tests.csproj" />
     <Project Path="tests/AuditAnalytics.Core.Tests/AuditAnalytics.Core.Tests.csproj" />
     <Project Path="tests/AuditAnalytics.Csv.Tests/AuditAnalytics.Csv.Tests.csproj" />
+    <Project Path="tests/AuditAnalytics.Edgar.Tests/AuditAnalytics.Edgar.Tests.csproj" />
     <Project Path="tests/AuditAnalytics.Evaluation.Tests/AuditAnalytics.Evaluation.Tests.csproj" />
     <Project Path="tests/AuditAnalytics.Generator.Tests/AuditAnalytics.Generator.Tests.csproj" />
     <Project Path="tests/AuditAnalytics.IntegrationTests/AuditAnalytics.IntegrationTests.csproj" />

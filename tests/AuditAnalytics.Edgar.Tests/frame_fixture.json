@@ -1,0 +1,35 @@
+{
+ "taxonomy": "us-gaap",
+ "tag": "AccountsPayableCurrent",
+ "ccp": "CY2023Q4I",
+ "uom": "USD",
+ "label": "Accounts Payable, Current",
+ "description": "Carrying value as of the balance sheet date of liabilities incurred (and for which invoices have typically been received) and payable to vendors for goods and services received that are used in an entity's business. Used to reflect the current portion of the liabilities (due within one year or within the normal operating cycle if longer).",
+ "pts": 3,
+ "data": [
+  {
+   "accn": "0001104659-23-128321",
+   "cik": 1750,
+   "entityName": "AAR CORP",
+   "loc": "US-IL",
+   "end": "2023-11-30",
+   "val": 209700000
+  },
+  {
+   "accn": "0001264931-25-000008",
+   "cik": 1961,
+   "entityName": "WORLDS INC.",
+   "loc": "US-MA",
+   "end": "2023-12-31",
+   "val": 798108
+  },
+  {
+   "accn": "0000950170-25-034843",
+   "cik": 2098,
+   "entityName": "ACME UNITED CORP",
+   "loc": "US-CT",
+   "end": "2023-12-31",
+   "val": 12101735
+  }
+ ]
+}

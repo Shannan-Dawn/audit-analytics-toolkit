@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <Description>Stretch (ADR-0022): Benford screening of SEC EDGAR XBRL frames. Polite client: declared User-Agent, rate limit, retries, local cache.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="AuditAnalytics.Edgar.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../AuditAnalytics.Core/AuditAnalytics.Core.csproj" />
+  </ItemGroup>
+
+</Project>
