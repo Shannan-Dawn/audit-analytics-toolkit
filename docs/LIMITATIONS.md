@@ -1,6 +1,6 @@
 # Limitations
 
-Known limitations, kept up to date as the project grows. If something here is fixed, it moves to the changelog in the README roadmap.
+Known limitations, kept up to date as the project grows. If something here is fixed, it moves to the changelog in the README roadmap. The sceptical end-of-project review is in [REVIEW.md](REVIEW.md).
 
 ## Data
 
