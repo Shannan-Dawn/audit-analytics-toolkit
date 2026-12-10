@@ -2,7 +2,7 @@
 
 **Journal-entry tests for general-ledger data in C#/.NET, measured against a synthetic ledger with labelled anomalies, with an audit working paper that says what each finding means and what to do next.**
 
-[![CI](https://github.com/shanstar-skibidi/audit-analytics-toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/shanstar-skibidi/audit-analytics-toolkit/actions/workflows/ci.yml)
+[![CI](https://github.com/Shannan-Dawn/audit-analytics-toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/Shannan-Dawn/audit-analytics-toolkit/actions/workflows/ci.yml)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
 [![.NET 10](https://img.shields.io/badge/.NET-10.0_LTS-512BD4.svg)](global.json)
 
@@ -121,7 +121,7 @@ No real company's ledger and no personal data are used. Belgian public holidays 
 Requirements: the .NET 10 SDK.
 
 ```bash
-git clone https://github.com/shanstar-skibidi/audit-analytics-toolkit.git audit-analytics-toolkit && cd audit-analytics-toolkit
+git clone https://github.com/Shannan-Dawn/audit-analytics-toolkit.git audit-analytics-toolkit && cd audit-analytics-toolkit
 ```
 
 Run all tests:
@@ -234,4 +234,4 @@ MIT for the code in this repository, see [LICENSE](LICENSE). EDGAR data belongs 
 
 ## Contact
 
-TODO: name, LinkedIn and e-mail, added by the author before publishing.
+Shannan Dawn · GitHub: [@Shannan-Dawn](https://github.com/Shannan-Dawn) · [shannan.dawn@icloud.com](mailto:shannan.dawn@icloud.com)
