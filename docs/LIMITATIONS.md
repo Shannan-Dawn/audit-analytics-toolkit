@@ -36,3 +36,10 @@ Known limitations, kept up to date as the project grows. If something here is fi
 - The working paper is a review aid. It has no sign-off workflow, no version history and no cross-referencing to other audit files.
 - The UI is tested by an in-process smoke test (the page renders) and by hand in a browser; there are no automated end-to-end browser tests.
 
+
+## EDGAR Benford stretch
+
+- One value per filer for one concept: conformity across thousands of companies spanning many orders of magnitude is expected and says nothing about any single company.
+- Excluded values are almost all zeros (independently recomputed: 33 of 34 for Assets, 163 of 164 for Revenues).
+- The `Revenues` tag is only one of several revenue tags (many filers use `RevenueFromContractWithCustomerExcludingAssessedTax`), so that frame covers a subset of filers.
+- Frames change as late filings arrive; `results/edgar_benford.md` records the retrieval date and response hashes. The raw responses are cached locally in `data/edgar/` and not committed; CI does not re-run this command because it needs network access and a personal User-Agent.
