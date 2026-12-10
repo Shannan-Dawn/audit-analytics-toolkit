@@ -504,7 +504,7 @@ ClosedXML accepts SixLabors.Fonts `[1.0.0, 3.0.0)`. Versions 2 and later use the
     - caches every response in `data/edgar/` (gitignored) with its retrieval time.
   - The command `edgar-benford --out results` analyses five frozen frames with the toolkit's Benford statistics. It writes `results/edgar_benford.md` with the retrieval date and the response hashes.
 - Interpretation: one value per filer across thousands of filers is a check of the implementation on real data. It is **not** a screening of any company.
-- The assistant does not run this command with Dawn's e-mail address. The result stays `TODO` until Dawn runs it with a personal `.env`. The one schema check above was made with a generic User-Agent without contact details.
+- The assistant does not run this command with Dawn's e-mail address. Dawn ran it with a personal `.env` on 2026-12-10; the output is `results/edgar_benford.md`. The one schema check above was made with a generic User-Agent without contact details.
 
 **Not built, with reasons.**
 - **ML.NET anomaly detector**: the remaining time is better spent on the Definition of Done. An unsupervised model on these synthetic features would mostly rediscover the injected rules, and its comparison would need its own protocol. Moved to the roadmap.
