@@ -25,6 +25,3 @@ data/*
 
 # Generated evaluation runs (the published summary lives in results/)
 artifacts/
-
-# Local editor/agent tooling
-.claude/
