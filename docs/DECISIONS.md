@@ -458,3 +458,54 @@ ClosedXML accepts SixLabors.Fonts `[1.0.0, 3.0.0)`. Versions 2 and later use the
 - The UI offers the committed sample ledger (`data/sample/default-small-seed42`) so the demo works without a file.
 
 **Consequences.** API endpoints are tested in-process with `WebApplicationFactory` (Microsoft.AspNetCore.Mvc.Testing 10.0.16, MIT). The UI is checked by hand in a browser and by a smoke test that the home page renders.
+
+---
+
+## ADR-0021: Monetary-unit sampling
+
+**Status.** Accepted (2026-12-10).
+
+**Context.** The brief lists sampling tools as a stretch. Monetary-unit sampling (MUS) is the sampling method auditors use most for testing overstatement of a balance.
+
+**Decision.**
+- `AuditAnalytics.Core.Sampling.MonetaryUnitSampling` with the textbook method:
+  - Poisson reliability factors, computed as the confidence quantile of a Gamma(k + 1, 1) distribution with MathNet. The tests check them against the published table: 3.00, 4.75, 6.30, 7.76 at 95%.
+  - Sample size `n = ceil(population × R(0) / tolerable misstatement)`, i.e. **zero expected misstatement only**.
+  - Systematic selection from a random start in `[0, J)`. The start comes from the seeded xoshiro generator and is printed, so the selection can be documented and re-performed. Items of at least J are key items.
+  - Evaluation of **overstatements only**: known misstatement on key items, plus projected misstatement (tainting × J), plus basic precision, plus incremental allowance for ranked taintings. Understatements are refused rather than mishandled.
+- CLI: `sample --ledger --tolerable [--confidence] [--series] [--seed] [--out]`.
+
+**Consequences.**
+- Planning with expected misstatement (expansion factors) is not supported.
+- Understatements and negative items need a separate procedure.
+- There is no UI yet; this is a roadmap item.
+
+---
+
+## ADR-0022: EDGAR Benford stretch, and stretch items not built
+
+**Status.** Accepted (2026-12-10).
+
+**Verified live on 2026-12-10.**
+- The frames endpoint is `https://data.sec.gov/api/xbrl/frames/{taxonomy}/{tag}/{unit}/{period}.json`. Documentation: sec.gov, "EDGAR Application Programming Interfaces (APIs)".
+- It needs no API key. The brief's description holds: one fact per filer for the period.
+- A test call (us-gaap AccountsPayableCurrent USD CY2023Q4I) returned 3,909 points with the fields `taxonomy, tag, ccp, uom, label, description, pts, data[{accn, cik, entityName, loc, end, val}]`.
+- Fair access (sec.gov "Developer Resources" and webmaster FAQ):
+  - at most 10 requests per second;
+  - a declared User-Agent of the form "Company Name AdminContact@domain".
+- Terms: sec.gov's dissemination notice says information on sec.gov "is considered public information and may be copied or further distributed" without permission, with citation requested.
+
+**Decision.**
+- A separate project `AuditAnalytics.Edgar`:
+  - The client:
+    - refuses to run without `SEC_USER_AGENT` (from the environment or `.env`) containing a contact address;
+    - spaces requests at least 250 ms apart;
+    - retries 429 and 5xx with back-off;
+    - caches every response in `data/edgar/` (gitignored) with its retrieval time.
+  - The command `edgar-benford --out results` analyses five frozen frames with the toolkit's Benford statistics. It writes `results/edgar_benford.md` with the retrieval date and the response hashes.
+- Interpretation: one value per filer across thousands of filers is a check of the implementation on real data. It is **not** a screening of any company.
+- The assistant does not run this command with Dawn's e-mail address. The result stays `TODO` until Dawn runs it with her own `.env`. The one schema check above was made with a generic User-Agent without contact details.
+
+**Not built, with reasons.**
+- **ML.NET anomaly detector**: the remaining time is better spent on the Definition of Done. An unsupervised model on these synthetic features would mostly rediscover the injected rules, and its comparison would need its own protocol. Moved to the roadmap.
+- **F1**: not reported. Under ADR-0018, precision counts findings and recall counts anomaly groups, so their harmonic mean would mix two units and suggest a precision the numbers do not have. Precision and recall are reported separately.
