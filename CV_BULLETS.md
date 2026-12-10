@@ -82,7 +82,7 @@ The price is that the numbers describe my generator, not reality. To keep it fro
 - One command, with fixed seeds, produces `results/evaluation.md` byte-identically.
 - A CI job reruns it and fails if the committed file differs.
 - Every number in the README and in this file maps to that command in the table above.
-- One open risk: the results were produced on macOS. .NET maths functions are not guaranteed bit-identical on Linux, so the first CI run may need a canonical regeneration. That is documented.
+- That check caught something real on its first run. macOS and Linux differed in the 16th digit of a few Benford statistics, because `Math.Log10` is not bit-identical across CPU architectures. No reported number changed. I fixed it by writing 12 significant digits in the JSON and recorded it as an amendment to the protocol.
 
 **8. What does a finding prove, and what would you do next as an auditor?**
 - A finding is a lead, not a conclusion. Each test records what it does not prove; for example, two similar invoices do not prove a double payment.

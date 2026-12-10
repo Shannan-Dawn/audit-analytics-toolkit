@@ -46,17 +46,16 @@ Written at the end of M5 (2026-12-10) from the point of view of a sceptical hiri
   - time real reviews, or ask practitioners for estimates;
   - add the missing look-alikes.
 
-## 4. "It has never run anywhere except your laptop."
+## 4. "It barely runs anywhere except your laptop."
 
 **The weakness.**
-- CI has never executed, because the repository has not been pushed yet.
-- The committed results were produced on macOS arm64. .NET does not guarantee bit-identical `Math.Log` and `Math.Exp` across platforms, so the Linux reproducibility job may fail on the first run.
-- The Docker image has never been built (no Docker on the development machine).
+- The Docker image has only been built in CI, never on the development machine.
 - The web app has no authentication, no persistence and no browser end-to-end tests.
+- The first CI run showed that the evaluation was not bit-identical across platforms: macOS arm64 and Linux x64 differed in the last digits of 12 Benford statistics.
 
 **What to say.**
-- Each of these is listed in LIMITATIONS, and I would not claim otherwise.
-- **Before the repository goes public:** push it, watch the first CI run, and either regenerate the canonical results on CI or remove platform maths from the generator. If that happens, the README numbers change, and the README and CV_BULLETS.md are updated from the new results file.
+- The reproducibility check did its job: it caught a cross-platform difference on its first run. The difference was in the 16th digit of `Math.Log10`, and no reported number changed. The JSON now rounds to 12 significant digits, recorded as an ADR-0018 amendment.
+- CI now builds and tests everything on Linux, re-runs the evaluation, scans for secrets and smoke-tests the Docker image.
 - The web app was scoped as a local demo (ADR-0002, ADR-0020). Authentication and storage come first in any hosted version.
 
 ## 5. "Did you actually build this, and can you explain it?"

@@ -2,7 +2,7 @@
 
 **Journal-entry tests for general-ledger data in C#/.NET, measured against a synthetic ledger with labelled anomalies, with an audit working paper that says what each finding means and what to do next.**
 
-[![CI](https://github.com/TODO-owner/TODO-repo/actions/workflows/ci.yml/badge.svg)](https://github.com/TODO-owner/TODO-repo/actions/workflows/ci.yml)
+[![CI](https://github.com/shanstar-skibidi/audit-analytics-toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/shanstar-skibidi/audit-analytics-toolkit/actions/workflows/ci.yml)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
 [![.NET 10](https://img.shields.io/badge/.NET-10.0_LTS-512BD4.svg)](global.json)
 
@@ -121,7 +121,7 @@ No real company's ledger and no personal data are used. Belgian public holidays 
 Requirements: the .NET 10 SDK.
 
 ```bash
-git clone https://github.com/TODO-owner/TODO-repo.git audit-analytics-toolkit && cd audit-analytics-toolkit
+git clone https://github.com/shanstar-skibidi/audit-analytics-toolkit.git audit-analytics-toolkit && cd audit-analytics-toolkit
 ```
 
 Run all tests:
@@ -217,7 +217,7 @@ The full list is in [docs/LIMITATIONS.md](docs/LIMITATIONS.md). The most importa
 - **Benford MAD thresholds come from secondary sources.** They have not yet been checked against Nigrini (2012) (ADR-0010).
 - **Review time is an assumption** of 10 minutes per finding, not a measurement.
 - **The web app is for local use only.** It has no sign-in, no rate limiting and no persistence. The working paper has no sign-off workflow.
-- **The CI reproducibility check has not run yet on Linux.** The committed results were produced on macOS arm64. .NET maths functions are not guaranteed bit-identical across platforms.
+- **Results are reproduced on Linux in CI**, but .NET maths functions are not guaranteed bit-identical across platforms; `evaluation.json` therefore rounds to 12 significant digits (ADR-0018 amendment).
 
 ## Roadmap
 

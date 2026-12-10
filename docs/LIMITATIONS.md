@@ -23,7 +23,7 @@ Known limitations, kept up to date as the project grows. If something here is fi
 
 ## Engineering
 
-- The generator uses `Math.Log`, `Math.Exp` and `Math.Cos`, which .NET does not guarantee to return bit-identical results on every platform. A last-digit difference could change an amount by a cent and therefore a result. The committed results were produced on macOS arm64; the `evaluation-reproducible` CI job (Linux x64) checks them, and has not run yet because the repository has not been pushed. If it fails, the canonical results should be regenerated on CI, or the generator should avoid platform maths.
+- The generator and the Benford statistics use `Math.Log`, `Math.Log10`, `Math.Exp` and `Math.Cos`, which .NET does not guarantee to be bit-identical across platforms. The first CI run (Linux x64) matched the macOS arm64 results except for the last digits of 12 Benford MAD statistics in `evaluation.json`; that file now rounds to 12 significant digits (ADR-0018 amendment). A larger platform difference (for example, an amount changing by a cent) would still fail the `evaluation-reproducible` job.
 
 - No persistence: findings are not stored between sessions (ADR-0002).
 - No authentication: the web app is a local or demo tool, not a multi-user service.
